@@ -85,28 +85,52 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 .daily-chart{display:flex;align-items:flex-end;gap:9px;min-height:205px;overflow-x:auto;padding:12px 2px 4px;direction:ltr}.chart-day{flex:1;min-width:34px;max-width:62px;display:flex;flex-direction:column;align-items:center;gap:7px}.stack{height:160px;width:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:8px 8px 3px 3px;overflow:hidden;background:#f0f3f1}.stack span{display:block;width:100%;min-height:0}.chart-day small{font-size:10px;color:var(--muted);direction:rtl}.chart-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.legend-item{display:flex;align-items:center;gap:5px;font-size:12px}.legend-dot{width:10px;height:10px;border-radius:3px}.shortfall-list{display:grid;gap:8px}.shortfall{padding:10px 12px;border-radius:12px;background:#fff2f0;color:#a33b2b;font-size:13px;line-height:1.7}.shortfall.ok{background:#eef8f1;color:#176b55}.compare-note{font-size:12px;color:var(--muted)}
 
 .daily-fold{padding:0;overflow:hidden}.daily-fold>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:10px}.daily-fold>summary::-webkit-details-marker{display:none}.daily-fold>summary:after{content:'＋';color:var(--green);font-size:20px}.daily-fold[open]>summary:after{content:'−'}.daily-fold>.fold-body{padding:0 17px 17px}.daily-fold .quick-done{display:block;margin-top:10px;width:100%;min-height:42px;background:#eaf4ef;color:#176b55;border:1px solid #b9d8c8}.daily-fold .quick-done.is-done{background:#176b55;color:#fff;border-color:#176b55}.adhkar-fold{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}.adhkar-fold>summary{cursor:pointer;font-weight:700;color:var(--green);padding:5px}.daily-fold h2{margin:0}
+
+.program-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.program-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}
+.program-card h3{font-size:16px;color:var(--green)}
+.level-list{display:grid;gap:7px;margin:12px 0}
+.level-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;background:#f5f9f6;font-size:13px}
+.level-row button{padding:7px 10px;min-height:36px;font-size:12px}
+.level-row button:disabled{opacity:.45;cursor:not-allowed}
+.program-clock{font-size:35px;font-weight:850;text-align:center;color:#104b3c;margin:12px 0;direction:ltr}
+.program-actions{display:flex;gap:7px}
+.program-actions button{flex:1;padding:9px 7px;font-size:12px}
+.points-line{font-size:12px;color:var(--muted);margin-top:9px}
+.daily-summary{line-height:1.9;font-size:14px}
+@media(max-width:560px){.program-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header>
 <h1>🌿 رحلتي إلى الله</h1>
-<p>مساحة شخصية لمتابعة الأذكار والقرآن والعبادات والمهام اليومية، وتسجيل إنجاز كل يوم.</p>
+<p>برنامج بسيط للعبادات ومجاهدة النفس، خطوةً خطوة.</p>
 </header>
 <nav>
-<button data-page="general">المهام اليومية</button><button class="active" data-page="daily">يومي</button>
-<button data-page="struggle">مخالفة الهوى</button>
-<button data-page="review">محاسبة النفس</button>
-<button data-page="sport">الرياضة</button>
-<button data-page="speech">محاسبة الكلام</button>
-<button data-page="history">إنجازاتي</button>
-<button data-page="progress">التقدم</button>
-<button data-page="analytics">الإحصائيات</button>
-
-
-
+ <button class="active" data-page="worship">العبادات</button>
+ <button data-page="struggle">مخالفة الهوى</button>
+ <button data-page="charity">الصدقة</button>
+ <button data-page="sport">الرياضة</button>
 </nav>
-<section id="daily">
+<section id="worship">
+ <div class="panel"><h2>🌿 برنامج العبادات اليومي</h2>
+  <p class="hint">ابدأ بالمستوى الأول، وزِد وقتك بالتدريج حسب استطاعتك. كل مستوى مستقل، ولا يلزمك الوصول إلى المستوى الأعلى.</p>
+  <div class="cards"><div class="stat"><div class="small">نقاط العبادات اليوم</div><div class="num" id="programPoints">0</div></div><div class="stat"><div class="small">المستويات المكتملة اليوم</div><div class="num" id="programDone">0 / 16</div></div></div>
+ </div>
+ <div class="program-grid" id="worshipCards">
+  <div class="program-card" data-program="quran"><h3>📖 القرآن الكريم</h3><p class="hint">وقت للتلاوة والتدبر.</p><div class="level-list"></div><div class="program-clock" id="clock-quran">15:00</div><div class="program-actions"><button type="button" data-start="quran">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="quran">إعادة</button></div><p class="points-line" id="status-quran">لم تبدأ بعد</p></div>
+  <div class="program-card" data-program="dhikr"><h3>📿 الذكر</h3><p class="hint">اذكر الله طوال الوقت المحدد.</p><div class="level-list"></div><div class="program-clock" id="clock-dhikr">15:00</div><div class="program-actions"><button type="button" data-start="dhikr">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="dhikr">إعادة</button></div><p class="points-line" id="status-dhikr">لم تبدأ بعد</p></div>
+  <div class="program-card" data-program="tafsir"><h3>📚 قراءة التفسير</h3><p class="hint">اقرأ بتأنٍ وسجّل فائدة واحدة.</p><div class="level-list"></div><div class="program-clock" id="clock-tafsir">15:00</div><div class="program-actions"><button type="button" data-start="tafsir">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="tafsir">إعادة</button></div><p class="points-line" id="status-tafsir">لم تبدأ بعد</p></div>
+  <div class="program-card" data-program="qiyam"><h3>🌙 قيام الليل</h3><p class="hint">ابدأ بما تيسر، ولو بركعتين.</p><div class="level-list"></div><div class="program-clock" id="clock-qiyam">15:00</div><div class="program-actions"><button type="button" data-start="qiyam">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="qiyam">إعادة</button></div><p class="points-line" id="status-qiyam">لم تبدأ بعد</p></div>
+ </div>
+ <div class="panel"><h2>📅 إنجاز اليوم</h2><div id="todaySummary" class="daily-summary">لم تسجل إنجازات بعد.</div></div>
+</section>
+<section hidden id="charity"><div class="panel"><h2>💝 الصدقة</h2><p class="hint">سجّل صدقتك كما اعتدت، دون تغيير نظامها.</p>
+ <div class="field"><label for="charityAmountNew">المبلغ أو نوع الصدقة</label><input id="charityAmountNew" placeholder="مثال: 20 جنيه أو صدقة طعام"/></div>
+ <div class="field"><label for="charityNotesNew">تفاصيل الصدقة</label><input id="charityNotesNew" placeholder="مثال: مساعدة محتاج أو إطعام"/></div>
+ <button id="saveCharity" type="button">حفظ الصدقة</button><p class="hint" id="charityStatus"></p></div></section>
+<section hidden id="daily">
 <div class="panel">
 <div class="section-head"><div><h2>⏱️ ساعة الطاعة</h2><p class="hint">أربعة أرباع • 15 دقيقة لكل ربع</p></div><span class="pill">تنظيم وقتك</span></div>
 <div class="focus-clock" id="focusClock">15:00</div>
@@ -228,30 +252,12 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div id="historyList"></div>
 </div>
 </section>
-<section hidden="" id="struggle">
-<div class="panel">
-<h2>⚔️ معركة اليوم مع الهوى</h2>
-<p class="hint">اختر ما ستجاهد نفسك فيه اليوم. يمكنك اختيار أكثر من أمر.</p>
-<div class="struggle-list">
-<label><input id="str1" type="checkbox"/> مقاومة الاسترسال مع الأفكار السلبية المقلقة</label>
-<label><input id="str2" type="checkbox"/> مقاومة الغضب وكظم الغيظ</label>
-<label><input id="str3" type="checkbox"/> مقاومة الكسل وحب الراحة</label>
-<label><input id="str4" type="checkbox"/> ترك الجدال والكلام الذي لا فائدة منه</label>
-<label><input id="str5" type="checkbox"/> ترك شراء ما لا أحتاج إليه</label>
-<label><input id="str6" type="checkbox"/> تقليل التصفح والتعلق بالهاتف</label>
-<label><input id="str7" type="checkbox"/> مقاومة معصية أو شهوة محرمة</label>
-<label><input id="str8" type="checkbox"/> أداء واجب ثقيل على النفس</label>
-</div>
-<div class="note">الفكرة ليست تعذيب النفس أو قمع الخواطر التي ترد بغير اختيار؛ بل عدم الاسترسال مع الهوى المذموم، وتوجيه النفس إلى ما ينفع.</div>
-</div>
-<div class="panel">
-<h2>✍️ أضف معركة خاصة بك</h2>
-<p class="hint">اكتب أمرًا تعرف أن نفسك تميل إليه وتريد تدريبها على مقاومته.</p>
-<div class="inline-add"><input id="customStruggle" placeholder="مثال: عدم تأجيل عمل مهم"/><button id="addStruggle">إضافة</button></div>
-<div id="customStruggleList"></div>
-</div>
-<div class="actions"><button id="saveStruggle">حفظ معركة اليوم</button></div>
-</section>
+<section hidden id="struggle"><div class="panel">
+ <h2>⚔️ معركة اليوم مع الهوى</h2><p class="hint">اختر معركة واحدة لهذا اليوم، واجتهد في إتمامها. إن لم تنجح اليوم، فلك فرصة جديدة غدًا.</p>
+ <div class="field"><label for="battleChoice">معركة اليوم</label><select id="battleChoice">
+ <option value="">اختر معركتك</option><option>ترك الهاتف نصف ساعة دون حاجة</option><option>اجتناب الغيبة وحفظ اللسان</option><option>كظم الغيظ عند الاستفزاز</option><option>إنجاز مهمة أؤجلها</option><option>غض البصر عن الحرام</option><option>ترك الإسراف في الطعام</option><option>مقاومة الكسل عن الطاعة</option><option>فعل طاعة لا تميل إليها نفسي</option></select></div>
+ <button id="completeBattle" type="button">أتممت المعركة</button><p class="hint" id="battleStatus"></p></div>
+ <div class="panel"><h2>🏅 سجل المعارك</h2><div id="battleHistory" class="daily-summary">لم تُنجز معارك بعد.</div></div></section>
 <section hidden="" id="review">
 <div class="panel">
 <h2>🪞 محاسبة النفس في نهاية اليوم</h2>
@@ -674,6 +680,53 @@ renderProgress();
   });
   document.getElementById('date')?.addEventListener('change',loadDate);
   loadDate();
+})();
+</script>
+
+<script>
+(function(){
+ const KEY='rahilati_program_levels_v1',names={quran:'القرآن الكريم',dhikr:'الذكر',tafsir:'قراءة التفسير',qiyam:'قيام الليل'},mins=[15,30,45,60],pts=[1,2,3,4],$=id=>document.getElementById(id);
+ let data={days:{},timers:{}};try{data=Object.assign(data,JSON.parse(localStorage.getItem(KEY))||{});}catch(e){}
+ data.days=data.days||{};data.timers=data.timers||{};let intervals={};
+ const date=()=> $('date')?.value||new Date().toLocaleDateString('en-CA');
+ const day=()=>data.days[date()]||(data.days[date()]={levels:{},battle:null});
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+ const done=(d,k)=>Number(d.levels?.[k]||0),rem=t=>t.endAt?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):Math.max(0,t.remaining||0);
+ const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function stop(k){if(intervals[k])clearInterval(intervals[k]);delete intervals[k]}
+ function renderBattles(){let a=Object.entries(data.days).filter(([,d])=>d.battle).sort((x,y)=>y[0].localeCompare(x[0]));$('battleHistory').innerHTML=a.length?a.map(([dt,d])=>`<p><strong>${esc(dt)}</strong> — ${esc(d.battle)}</p>`).join(''):'لم تُنجز معارك بعد.'}
+ function render(){
+  let d=day(),total=0,count=0;
+  document.querySelectorAll('[data-program]').forEach(card=>{
+   let k=card.dataset.program,n=done(d,k);card.querySelector('.level-list').innerHTML=mins.map((m,i)=>`<div class="level-row"><span>المستوى ${i+1} · ${m} دقيقة · ${pts[i]} نقطة</span><button type="button" data-level="${k}" data-number="${i+1}" ${n>=i+1||n!==i?'disabled':''}>${n>=i+1?'✓ مكتمل':n===i?'إتمام المستوى':'مغلق'}</button></div>`).join('');
+   total+=pts.slice(0,n).reduce((a,b)=>a+b,0);count+=n;
+   let t=data.timers[k]||{remaining:900,endAt:null,level:n+1};$('clock-'+k).textContent=clock(rem(t));$('status-'+k).textContent=n===4?'أكملت المستويات الأربعة':n?`آخر مستوى مكتمل: ${n} · المستوى التالي: ${n+1}`:'ابدأ بالمستوى الأول';
+  });
+  $('programPoints').textContent=total;$('programDone').textContent=count+' / 16';
+  let lines=Object.entries(names).filter(([k])=>done(d,k)>0).map(([k,v])=>`${v}: ${done(d,k)} مستوى`).join('<br>');
+  $('todaySummary').innerHTML=(lines||'لم تسجل إنجازات بعد.')+(d.battle?`<br>معركة اليوم: ${esc(d.battle)}`:'');
+  $('battleStatus').textContent=d.battle?'أتممت معركة اليوم: '+d.battle:'لم تسجل معركة مكتملة اليوم.';renderBattles();
+ }
+ function tick(k){let t=data.timers[k];if(!t)return;let n=rem(t);$('clock-'+k).textContent=clock(n);if(n===0&&t.endAt){t.endAt=null;t.remaining=0;save();stop(k);$('status-'+k).textContent='انتهى الوقت؛ اضغط إتمام المستوى لتسجيله.';}}
+ document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
+  let k=b.dataset.start,d=day(),lv=done(d,k)+1;if(lv>4)return;let t=data.timers[k]||{};
+  if(t.endAt){t.remaining=rem(t);t.endAt=null;stop(k)}
+  if(!t.remaining||t.level!==lv)t.remaining=mins[lv-1]*60;
+  t.level=lv;t.endAt=Date.now()+t.remaining*1000;data.timers[k]=t;save();stop(k);intervals[k]=setInterval(()=>tick(k),500);tick(k);
+ });
+ document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{let k=b.dataset.reset,lv=Math.min(4,done(day(),k)+1);stop(k);data.timers[k]={remaining:mins[lv-1]*60,endAt:null,level:lv};save();render()});
+ $('worshipCards').addEventListener('click',e=>{
+  let b=e.target.closest('[data-level]');if(!b)return;let k=b.dataset.level,lv=Number(b.dataset.number),d=day(),t=data.timers[k];
+  if(done(d,k)!==lv-1)return;if(!t||t.level!==lv||rem(t)>0){alert('أكمل وقت المستوى بالمؤقت أولًا.');return}
+  d.levels[k]=lv;stop(k);data.timers[k]={remaining:mins[Math.min(lv,3)-1]*60,endAt:null,level:Math.min(lv+1,4)};save();render();
+ });
+ $('completeBattle').onclick=()=>{let v=$('battleChoice').value;if(!v){alert('اختر معركة اليوم أولًا.');return}let d=day();if(d.battle){alert('سجلت معركة اليوم بالفعل. حاول معركة جديدة غدًا.');return}d.battle=v;save();$('battleChoice').value='';render()};
+ $('saveCharity').onclick=()=>{let d=day();d.charityAmount=$('charityAmountNew').value.trim();d.charityNotes=$('charityNotesNew').value.trim();save();$('charityStatus').textContent=d.charityAmount||d.charityNotes?'تم حفظ الصدقة لهذا اليوم.':'اكتب تفاصيل الصدقة أولًا.'};
+ function loadCharity(){let d=data.days[date()]||{};$('charityAmountNew').value=d.charityAmount||'';$('charityNotesNew').value=d.charityNotes||''}
+ $('date')?.addEventListener('change',()=>{render();loadCharity()});
+ Object.keys(data.timers).forEach(k=>{if(data.timers[k]?.endAt)intervals[k]=setInterval(()=>tick(k),500)});
+ render();loadCharity();
 })();
 </script>
 </body>
