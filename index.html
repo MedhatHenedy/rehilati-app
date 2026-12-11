@@ -99,6 +99,9 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 .points-line{font-size:12px;color:var(--muted);margin-top:9px}
 .daily-summary{line-height:1.9;font-size:14px}
 @media(max-width:560px){.program-grid{grid-template-columns:1fr}}
+
+.adhkar-choice-list{display:grid;gap:8px;margin:12px 0;padding:12px;background:#f5faf7;border-radius:13px}.adhkar-choice-list label{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:13px;line-height:1.8;margin:0}.adhkar-choice-list input{width:19px;min-height:19px;flex:0 0 19px;margin-top:3px}.library-list{display:grid;gap:8px;margin-top:10px}.library-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfdfb}.library-item strong{display:block;line-height:1.7}.library-item small{color:var(--muted)}.library-item button{padding:8px 10px;min-height:38px;font-size:12px}.chapter-editor{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#fbfdfb}.chapter-editor input,.chapter-editor textarea{margin:6px 0}.chapter-editor textarea{min-height:180px}.chapter-actions{display:flex;gap:7px;flex-wrap:wrap}.chapter-actions button{padding:8px 10px;min-height:37px;font-size:12px}.pdf-viewer-wrap{margin-top:14px}.library-item .library-item-actions{display:flex;gap:6px;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
@@ -113,6 +116,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
  <button data-page="charity">الصدقة</button>
  <button data-page="sport">الرياضة</button>
  <button data-page="analytics">الإحصائيات</button>
+ <button data-page="library">مكتبتي</button>
 </nav>
 <section id="worship">
  <div class="panel"><h2>🌿 برنامج العبادات اليومي</h2>
@@ -121,7 +125,14 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
  </div>
  <div class="program-grid" id="worshipCards">
   <div class="program-card" data-program="quran"><h3>📖 القرآن الكريم</h3><p class="hint">وقت للتلاوة والتدبر.</p><div class="level-list"></div><div class="program-clock" id="clock-quran">15:00</div><div class="program-actions"><button type="button" data-start="quran">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="quran">إعادة</button></div><p class="points-line" id="status-quran">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="dhikr"><h3>📿 الذكر</h3><p class="hint">اذكر الله طوال الوقت المحدد.</p><div class="level-list"></div><div class="program-clock" id="clock-dhikr">15:00</div><div class="program-actions"><button type="button" data-start="dhikr">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="dhikr">إعادة</button></div><p class="points-line" id="status-dhikr">لم تبدأ بعد</p></div>
+  <div class="program-card" data-program="dhikr"><h3>📿 الذكر</h3><p class="hint">اختر الأذكار التي سترددها أثناء وقت الذكر، ويمكنك اختيار أكثر من ذكر.</p>
+   <div class="adhkar-choice-list" id="adhkarChoiceList">
+    <label><input type="checkbox" data-adhkar-choice="0"> سبحان الله وبحمده، سبحان الله العظيم</label>
+    <label><input type="checkbox" data-adhkar-choice="1"> سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله</label>
+    <label><input type="checkbox" data-adhkar-choice="2"> الصلاة على النبي ﷺ</label>
+    <label><input type="checkbox" data-adhkar-choice="3"> الاستغفار</label>
+    <label><input type="checkbox" data-adhkar-choice="4"> لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</label>
+   </div><div class="level-list"></div><div class="program-clock" id="clock-dhikr">15:00</div><div class="program-actions"><button type="button" data-start="dhikr">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="dhikr">إعادة</button></div><p class="points-line" id="status-dhikr">لم تبدأ بعد</p></div>
   <div class="program-card" data-program="tafsir"><h3>📚 قراءة التفسير</h3><p class="hint">اقرأ بتأنٍ وسجّل فائدة واحدة.</p><div class="level-list"></div><div class="program-clock" id="clock-tafsir">15:00</div><div class="program-actions"><button type="button" data-start="tafsir">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="tafsir">إعادة</button></div><p class="points-line" id="status-tafsir">لم تبدأ بعد</p></div>
   <div class="program-card" data-program="qiyam"><h3>🌙 قيام الليل</h3><p class="hint">ابدأ بما تيسر، ولو بركعتين.</p><div class="level-list"></div><div class="program-clock" id="clock-qiyam">15:00</div><div class="program-actions"><button type="button" data-start="qiyam">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="qiyam">إعادة</button></div><p class="points-line" id="status-qiyam">لم تبدأ بعد</p></div>
  </div>
@@ -270,6 +281,43 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <button id="saveReview" style="width:100%">حفظ محاسبة اليوم</button>
 </div>
 </section>
+<section hidden id="library">
+ <div class="panel">
+  <h2>📚 مكتبتي</h2>
+  <p class="hint">أنشئ كتبك واكتبها بابًا وفصلًا، أو أضف ملفات PDF لقراءتها. تُحفظ الكتب النصية على هذا الجهاز.</p>
+  <div class="field"><label for="newBookTitle">عنوان الكتاب الجديد</label><input id="newBookTitle" placeholder="مثال: أدواء القلوب وشفاؤها"></div>
+  <div class="field"><label for="newBookDesc">وصف مختصر (اختياري)</label><input id="newBookDesc" placeholder="موضوع الكتاب أو فكرته"></div>
+  <button id="createBook" type="button">＋ إنشاء كتاب</button>
+  <div class="field"><h3>كتبي الخاصة</h3><div id="myBooksList" class="library-list"><p class="hint">لم تنشئ كتبًا بعد.</p></div></div>
+ </div>
+ <div class="panel">
+  <h2>📄 إضافة كتاب PDF</h2>
+  <div class="field"><label for="pdfBookFile">اختر ملف PDF من جهازك</label><input id="pdfBookFile" type="file" accept="application/pdf"></div>
+  <div class="field"><label for="pdfBookTitle">اسم الكتاب</label><input id="pdfBookTitle" placeholder="اسم الكتاب"></div>
+  <button id="addPdfBook" type="button">إضافة إلى مكتبتي</button>
+  <div id="pdfBooksList" class="library-list"></div>
+  <div id="pdfViewerWrap" hidden class="pdf-viewer-wrap"><div class="section-head"><strong id="pdfViewerTitle">قارئ PDF</strong><button class="secondary" id="closePdfViewer" type="button">إغلاق</button></div><iframe id="pdfViewer" title="قارئ ملفات PDF" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;margin-top:10px"></iframe></div>
+ </div>
+ <div class="panel">
+  <h2>🖊️ محرر الكتاب</h2>
+  <p class="hint">اختر كتابًا من قائمتك، ثم أضف الأبواب والفصول واكتب محتواها. يتم الحفظ تلقائيًا بعد التعديل.</p>
+  <div id="bookEditor" hidden>
+   <div class="field"><label for="editBookTitle">عنوان الكتاب</label><input id="editBookTitle"></div>
+   <div class="field"><label for="editBookDesc">وصف الكتاب</label><input id="editBookDesc"></div>
+   <div class="actions"><button id="addChapter" type="button">＋ إضافة باب</button><button class="secondary" id="exportBook" type="button">تصدير الكتاب HTML</button><button class="danger" id="deleteBook" type="button">حذف الكتاب</button></div>
+   <div id="bookChapters"></div>
+  </div>
+  <p class="hint" id="editorEmpty">أنشئ كتابًا أو اختر كتابًا من القائمة لبدء الكتابة.</p>
+ </div>
+ <div class="panel">
+  <h2>📖 التفسير والبحث القرآني</h2>
+  <p class="hint">محاولة عرض موقع الباحث القرآني داخل التطبيق. إذا منع الموقع التضمين، استخدم زر الفتح الخارجي أسفل الإطار.</p>
+  <iframe src="https://tafsir.app/" title="موقع الباحث القرآني" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:72vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
+  <div class="actions"><button type="button" id="openTafsir">فتح موقع الباحث القرآني في صفحة مستقلة</button></div>
+  <p class="hint">إذا ظهرت رسالة رفض الاتصال أو بقي الإطار فارغًا، فهذا يعني أن سياسة الموقع لا تسمح بعرضه داخل تطبيق آخر؛ زر الفتح الخارجي يظل متاحًا.</p>
+ </div>
+</section>
+
 <section hidden="" id="analytics">
 <div class="panel">
 <h2>📊 مقارنة الأيام والالتزام</h2>
@@ -730,5 +778,43 @@ renderProgress();
  render();loadCharity();
 })();
 </script>
+
+<script>
+// مكتبة رحلتي: كتب نصية منظمة + ملفات PDF محفوظة في IndexedDB.
+(function(){
+ const STORE='rahilati_personal_library_v1', DB='rahilati_library_files_v1', TABLE='pdfs';
+ const $=id=>document.getElementById(id); let books=[],activeId=null,pdfUrls={};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const save=()=>localStorage.setItem(STORE,JSON.stringify(books));
+ try{books=JSON.parse(localStorage.getItem(STORE))||[]}catch(e){books=[]}
+ const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ function dbOpen(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('المتصفح لا يدعم التخزين المحلي للملفات'));return}const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(TABLE))req.result.createObjectStore(TABLE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+ async function dbPut(item){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(TABLE,'readwrite');tx.objectStore(TABLE).put(item);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+ async function dbGet(id){const db=await dbOpen();return new Promise((res,rej)=>{const r=db.transaction(TABLE).objectStore(TABLE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+ async function dbDelete(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(TABLE,'readwrite');tx.objectStore(TABLE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+ function renderBooks(){ $('myBooksList').innerHTML=books.length?books.map(b=>`<div class="library-item"><div><strong>${esc(b.title)}</strong><small>${(b.chapters||[]).length} أبواب</small></div><div class="library-item-actions"><button type="button" data-open-book="${b.id}">فتح وتحرير</button></div></div>`).join(''):'<p class="hint">لم تنشئ كتبًا بعد.</p>'; }
+ function renderPdfList(){let list=[];try{list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[]}catch(e){} $('pdfBooksList').innerHTML=list.length?list.map(f=>`<div class="library-item"><div><strong>${esc(f.title)}</strong><small>ملف PDF</small></div><div class="library-item-actions"><button type="button" data-open-pdf="${f.id}">قراءة</button><button type="button" class="danger" data-delete-pdf="${f.id}">حذف</button></div></div>`).join(''):'<p class="hint">لم تضف ملفات PDF بعد.</p>'; }
+ function renderChapters(){const b=books.find(x=>x.id===activeId);if(!b)return;$('bookChapters').innerHTML=(b.chapters||[]).map((c,i)=>`<div class="chapter-editor" data-chapter="${c.id}"><div class="field"><label>عنوان الباب ${i+1}</label><input data-chapter-title="${c.id}" value="${esc(c.title)}" placeholder="عنوان الباب"></div><div class="field"><label>محتوى الباب / الفصل</label><textarea data-chapter-body="${c.id}" placeholder="اكتب هنا...">${esc(c.body||'')}</textarea></div><div class="chapter-actions"><button type="button" class="secondary" data-add-section="${c.id}">＋ إضافة فصل فرعي</button><button type="button" class="danger" data-remove-chapter="${c.id}">حذف الباب</button></div><div class="subsections">${(c.sections||[]).map((q,j)=>`<div class="chapter-editor"><label>الفصل ${j+1}</label><input data-section-title="${c.id}|${q.id}" value="${esc(q.title)}" placeholder="عنوان الفصل"><textarea data-section-body="${c.id}|${q.id}" placeholder="اكتب محتوى الفصل">${esc(q.body||'')}</textarea><button type="button" class="danger" data-remove-section="${c.id}|${q.id}">حذف الفصل</button></div>`).join('')}</div></div>`).join('')||'<p class="hint">أضف الباب الأول لتبدأ الكتابة.</p>'; }
+ function openBook(id){activeId=id;const b=books.find(x=>x.id===id);if(!b)return;$('bookEditor').hidden=false;$('editorEmpty').hidden=true;$('editBookTitle').value=b.title;$('editBookDesc').value=b.description||'';renderChapters();document.getElementById('bookEditor').scrollIntoView({behavior:'smooth',block:'start'});}
+ function persistEditor(){const b=books.find(x=>x.id===activeId);if(!b)return;b.title=$('editBookTitle').value;b.description=$('editBookDesc').value;document.querySelectorAll('[data-chapter-title]').forEach(el=>{const c=b.chapters.find(x=>x.id===el.dataset.chapterTitle);if(c)c.title=el.value});document.querySelectorAll('[data-chapter-body]').forEach(el=>{const c=b.chapters.find(x=>x.id===el.dataset.chapterBody);if(c)c.body=el.value});document.querySelectorAll('[data-section-title]').forEach(el=>{const [cid,sid]=el.dataset.sectionTitle.split('|');const c=b.chapters.find(x=>x.id===cid),q=c?.sections?.find(x=>x.id===sid);if(q)q.title=el.value});document.querySelectorAll('[data-section-body]').forEach(el=>{const [cid,sid]=el.dataset.sectionBody.split('|');const c=b.chapters.find(x=>x.id===cid),q=c?.sections?.find(x=>x.id===sid);if(q)q.body=el.value});save();renderBooks();}
+ $('createBook').addEventListener('click',()=>{const title=$('newBookTitle').value.trim();if(!title){alert('اكتب عنوان الكتاب أولًا.');return}const b={id:makeId(),title,description:$('newBookDesc').value.trim(),chapters:[],createdAt:new Date().toISOString()};books.unshift(b);save();$('newBookTitle').value='';$('newBookDesc').value='';renderBooks();openBook(b.id)});
+ $('myBooksList').addEventListener('click',e=>{const b=e.target.closest('[data-open-book]');if(b)openBook(b.dataset.openBook)});
+ $('bookEditor').addEventListener('input',()=>{persistEditor()});
+ $('addChapter').addEventListener('click',()=>{const b=books.find(x=>x.id===activeId);if(!b)return;b.chapters.push({id:makeId(),title:'باب جديد',body:'',sections:[]});save();renderChapters();renderBooks()});
+ $('bookChapters').addEventListener('click',e=>{const b=books.find(x=>x.id===activeId);if(!b)return;const add=e.target.closest('[data-add-section]');if(add){const c=b.chapters.find(x=>x.id===add.dataset.addSection);c.sections=c.sections||[];c.sections.push({id:makeId(),title:'فصل جديد',body:''});save();renderChapters();return}const rc=e.target.closest('[data-remove-chapter]');if(rc&&confirm('حذف هذا الباب وكل فصوله؟')){b.chapters=b.chapters.filter(x=>x.id!==rc.dataset.removeChapter);save();renderChapters();renderBooks();return}const rs=e.target.closest('[data-remove-section]');if(rs){const [cid,sid]=rs.dataset.removeSection.split('|'),c=b.chapters.find(x=>x.id===cid);c.sections=c.sections.filter(x=>x.id!==sid);save();renderChapters()}});
+ $('deleteBook').addEventListener('click',()=>{if(!activeId||!confirm('هل تريد حذف الكتاب نهائيًا من هذا الجهاز؟'))return;books=books.filter(x=>x.id!==activeId);activeId=null;save();$('bookEditor').hidden=true;$('editorEmpty').hidden=false;renderBooks()});
+ $('exportBook').addEventListener('click',()=>{persistEditor();const b=books.find(x=>x.id===activeId);if(!b)return;const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>'+esc(b.title)+'</title><body style="font-family:Tahoma,Arial;max-width:850px;margin:40px auto;line-height:2"><h1>'+esc(b.title)+'</h1><p>'+esc(b.description)+'</p>'+(b.chapters||[]).map(c=>'<h2>'+esc(c.title)+'</h2><p>'+esc(c.body).replace(/\n/g,'<br>')+'</p>'+(c.sections||[]).map(q=>'<h3>'+esc(q.title)+'</h3><p>'+esc(q.body).replace(/\n/g,'<br>')+'</p>').join('')).join('')+'</body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(b.title||'book')+'.html';a.click();URL.revokeObjectURL(url)});
+ $('addPdfBook').addEventListener('click',async()=>{const f=$('pdfBookFile').files[0];if(!f){alert('اختر ملف PDF أولًا.');return}if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){alert('الملف يجب أن يكون بصيغة PDF.');return}const id=makeId();try{await dbPut({id,name:f.name,type:f.type||'application/pdf',blob:f});let list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[];list.unshift({id,title:$('pdfBookTitle').value.trim()||f.name});localStorage.setItem(STORE+'_pdfmeta',JSON.stringify(list));$('pdfBookFile').value='';$('pdfBookTitle').value='';renderPdfList();alert('تمت إضافة الكتاب إلى مكتبتك على هذا الجهاز.')}catch(err){alert('تعذر حفظ الملف. قد تكون مساحة التخزين غير كافية.')}});
+ $('pdfBooksList').addEventListener('click',async e=>{const op=e.target.closest('[data-open-pdf]');if(op){try{const f=await dbGet(op.dataset.openPdf);if(!f)throw new Error();if(pdfUrls.current)URL.revokeObjectURL(pdfUrls.current);pdfUrls.current=URL.createObjectURL(f.blob);$('pdfViewer').src=pdfUrls.current;$('pdfViewerTitle').textContent=f.name;$('pdfViewerWrap').hidden=false;$('pdfViewerWrap').scrollIntoView({behavior:'smooth'})}catch(err){alert('تعذر فتح ملف PDF المحفوظ.')}}const del=e.target.closest('[data-delete-pdf]');if(del&&confirm('حذف ملف PDF من المكتبة؟')){await dbDelete(del.dataset.deletePdf);let list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[];localStorage.setItem(STORE+'_pdfmeta',JSON.stringify(list.filter(x=>x.id!==del.dataset.deletePdf)));renderPdfList()}});
+ $('closePdfViewer').addEventListener('click',()=>{$('pdfViewer').src='about:blank';$('pdfViewerWrap').hidden=true;if(pdfUrls.current){URL.revokeObjectURL(pdfUrls.current);pdfUrls.current=null}});
+ $('openTafsir').addEventListener('click',()=>window.open('https://tafsir.app/','_blank','noopener,noreferrer'));
+ renderBooks();renderPdfList();
+ // حفظ اختيار الأذكار لكل تاريخ بشكل مستقل.
+ const choicesKey='rahilati_adhkar_choices_v1';function loadChoices(){let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.checked=!!all[date]?.includes(Number(el.dataset.adhkarChoice)))}
+ document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.addEventListener('change',()=>{let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');all[date]=Array.from(document.querySelectorAll('[data-adhkar-choice]:checked')).map(x=>Number(x.dataset.adhkarChoice));localStorage.setItem(choicesKey,JSON.stringify(all))}));
+ document.getElementById('date')?.addEventListener('change',loadChoices);loadChoices();
+})();
+</script>
+
 </body>
 </html>
