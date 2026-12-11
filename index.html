@@ -86,21 +86,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 
 .daily-fold{padding:0;overflow:hidden}.daily-fold>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:10px}.daily-fold>summary::-webkit-details-marker{display:none}.daily-fold>summary:after{content:'＋';color:var(--green);font-size:20px}.daily-fold[open]>summary:after{content:'−'}.daily-fold>.fold-body{padding:0 17px 17px}.daily-fold .quick-done{display:block;margin-top:10px;width:100%;min-height:42px;background:#eaf4ef;color:#176b55;border:1px solid #b9d8c8}.daily-fold .quick-done.is-done{background:#176b55;color:#fff;border-color:#176b55}.adhkar-fold{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}.adhkar-fold>summary{cursor:pointer;font-weight:700;color:var(--green);padding:5px}.daily-fold h2{margin:0}
 
-.program-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.program-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}
-.program-card h3{font-size:16px;color:var(--green)}
-.level-list{display:grid;gap:7px;margin:12px 0}
-.level-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;background:#f5f9f6;font-size:13px}
-.level-row button{padding:7px 10px;min-height:36px;font-size:12px}
-.level-row button:disabled{opacity:.45;cursor:not-allowed}
-.program-clock{font-size:35px;font-weight:850;text-align:center;color:#104b3c;margin:12px 0;direction:ltr}
-.program-actions{display:flex;gap:7px}
-.program-actions button{flex:1;padding:9px 7px;font-size:12px}
-.points-line{font-size:12px;color:var(--muted);margin-top:9px}
-.daily-summary{line-height:1.9;font-size:14px}
-@media(max-width:560px){.program-grid{grid-template-columns:1fr}}
-
-.adhkar-choice-list{display:grid;gap:8px;margin:12px 0;padding:12px;background:#f5faf7;border-radius:13px}.adhkar-choice-list label{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:13px;line-height:1.8;margin:0}.adhkar-choice-list input{width:19px;min-height:19px;flex:0 0 19px;margin-top:3px}.library-list{display:grid;gap:8px;margin-top:10px}.library-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfdfb}.library-item strong{display:block;line-height:1.7}.library-item small{color:var(--muted)}.library-item button{padding:8px 10px;min-height:38px;font-size:12px}.chapter-editor{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#fbfdfb}.chapter-editor input,.chapter-editor textarea{margin:6px 0}.chapter-editor textarea{min-height:180px}.chapter-actions{display:flex;gap:7px;flex-wrap:wrap}.chapter-actions button{padding:8px 10px;min-height:37px;font-size:12px}.pdf-viewer-wrap{margin-top:14px}.library-item .library-item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.date-control{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0;padding:13px 15px;position:relative;z-index:4}.date-control-text strong{display:block;color:var(--green);font-size:14px}.date-control-text small{display:block;color:var(--muted);font-size:11px;line-height:1.7;margin-top:3px}.date-control-actions{display:flex;gap:8px;align-items:center}.date-control-actions input{flex:1;min-width:0}.date-control-actions button{white-space:nowrap;padding:9px 12px;min-height:44px;font-size:12px}@media(max-width:420px){.date-control-actions{align-items:stretch}.date-control-actions button{padding:8px}}
 
 </style>
 </head>
@@ -108,41 +94,26 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <main>
 <header>
 <h1>🌿 رحلتي إلى الله</h1>
-<p>برنامج بسيط للعبادات ومجاهدة النفس، خطوةً خطوة.</p>
+<p>مساحة شخصية لمتابعة الأذكار والقرآن والعبادات والمهام اليومية، وتسجيل إنجاز كل يوم.</p>
 </header>
+<div class="date-control panel" aria-label="اختيار تاريخ الإنجاز">
+ <div class="date-control-text"><strong>📅 تاريخ اليوم / الإنجاز</strong><small id="dateHelp">يُحدَّث تلقائيًا حسب تاريخ الهاتف، ويمكنك تغييره يدويًا.</small></div>
+ <div class="date-control-actions"><input id="globalDate" type="date" aria-label="اختر تاريخ الإنجاز"><button type="button" class="secondary" id="goToday">العودة إلى اليوم</button></div>
+</div>
 <nav>
- <button class="active" data-page="worship">العبادات</button>
- <button data-page="struggle">مخالفة الهوى</button>
- <button data-page="charity">الصدقة</button>
- <button data-page="sport">الرياضة</button>
- <button data-page="analytics">الإحصائيات</button>
- <button data-page="library">مكتبتي</button>
+<button data-page="general">المهام اليومية</button><button class="active" data-page="daily">يومي</button>
+<button data-page="struggle">مخالفة الهوى</button>
+<button data-page="review">محاسبة النفس</button>
+<button data-page="sport">الرياضة</button>
+<button data-page="speech">محاسبة الكلام</button>
+<button data-page="history">إنجازاتي</button>
+<button data-page="progress">التقدم</button>
+<button data-page="analytics">الإحصائيات</button>
+
+
+
 </nav>
-<section id="worship">
- <div class="panel"><h2>🌿 برنامج العبادات اليومي</h2>
-  <p class="hint">ابدأ بالمستوى الأول، وزِد وقتك بالتدريج حسب استطاعتك. كل مستوى مستقل، ولا يلزمك الوصول إلى المستوى الأعلى.</p>
-  <div class="cards"><div class="stat"><div class="small">نقاط العبادات اليوم</div><div class="num" id="programPoints">0</div></div><div class="stat"><div class="small">المستويات المكتملة اليوم</div><div class="num" id="programDone">0 / 16</div></div></div>
- </div>
- <div class="program-grid" id="worshipCards">
-  <div class="program-card" data-program="quran"><h3>📖 القرآن الكريم</h3><p class="hint">وقت للتلاوة والتدبر.</p><div class="level-list"></div><div class="program-clock" id="clock-quran">15:00</div><div class="program-actions"><button type="button" data-start="quran">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="quran">إعادة</button></div><p class="points-line" id="status-quran">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="dhikr"><h3>📿 الذكر</h3><p class="hint">اختر الأذكار التي سترددها أثناء وقت الذكر، ويمكنك اختيار أكثر من ذكر.</p>
-   <div class="adhkar-choice-list" id="adhkarChoiceList">
-    <label><input type="checkbox" data-adhkar-choice="0"> سبحان الله وبحمده، سبحان الله العظيم</label>
-    <label><input type="checkbox" data-adhkar-choice="1"> سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله</label>
-    <label><input type="checkbox" data-adhkar-choice="2"> الصلاة على النبي ﷺ</label>
-    <label><input type="checkbox" data-adhkar-choice="3"> الاستغفار</label>
-    <label><input type="checkbox" data-adhkar-choice="4"> لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</label>
-   </div><div class="level-list"></div><div class="program-clock" id="clock-dhikr">15:00</div><div class="program-actions"><button type="button" data-start="dhikr">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="dhikr">إعادة</button></div><p class="points-line" id="status-dhikr">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="tafsir"><h3>📚 قراءة التفسير</h3><p class="hint">اقرأ بتأنٍ وسجّل فائدة واحدة.</p><div class="level-list"></div><div class="program-clock" id="clock-tafsir">15:00</div><div class="program-actions"><button type="button" data-start="tafsir">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="tafsir">إعادة</button></div><p class="points-line" id="status-tafsir">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="qiyam"><h3>🌙 قيام الليل</h3><p class="hint">ابدأ بما تيسر، ولو بركعتين.</p><div class="level-list"></div><div class="program-clock" id="clock-qiyam">15:00</div><div class="program-actions"><button type="button" data-start="qiyam">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="qiyam">إعادة</button></div><p class="points-line" id="status-qiyam">لم تبدأ بعد</p></div>
- </div>
- <div class="panel"><h2>📅 إنجاز اليوم</h2><div id="todaySummary" class="daily-summary">لم تسجل إنجازات بعد.</div></div>
-</section>
-<section hidden id="charity"><div class="panel"><h2>💝 الصدقة</h2><p class="hint">سجّل صدقتك كما اعتدت، دون تغيير نظامها.</p>
- <div class="field"><label for="charityAmountNew">المبلغ أو نوع الصدقة</label><input id="charityAmountNew" placeholder="مثال: 20 جنيه أو صدقة طعام"/></div>
- <div class="field"><label for="charityNotesNew">تفاصيل الصدقة</label><input id="charityNotesNew" placeholder="مثال: مساعدة محتاج أو إطعام"/></div>
- <button id="saveCharity" type="button">حفظ الصدقة</button><p class="hint" id="charityStatus"></p></div></section>
-<section hidden id="daily">
+<section id="daily">
 <div class="panel">
 <div class="section-head"><div><h2>⏱️ ساعة الطاعة</h2><p class="hint">أربعة أرباع • 15 دقيقة لكل ربع</p></div><span class="pill">تنظيم وقتك</span></div>
 <div class="focus-clock" id="focusClock">15:00</div>
@@ -164,9 +135,9 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div class="adhkar-timers" id="adhkarTimers">
 <div class="adhkar-timer"><div><strong>سبحان الله والحمد لله ولا إله إلا الله والله أكبر</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="0">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="0">إعادة 3 دقائق</button></div>
 <div class="adhkar-timer"><div><strong>سبحان الله وبحمده، سبحان الله العظيم</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="1">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="1">إعادة 3 دقائق</button></div>
-<div class="adhkar-timer"><div><strong>الصلاة على النبي ﷺ</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="3">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="3">إعادة 3 دقائق</button></div>
 <div class="adhkar-timer"><div><strong>الاستغفار</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="2">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="2">إعادة 3 دقائق</button></div>
-<div class="adhkar-timer"><div><strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="4">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="4">إعادة 3 دقائق</button></div>
+<div class="adhkar-timer"><div><strong>الصلاة على النبي ﷺ</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="3">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="3">إعادة 3 دقائق</button></div>
+<div class="adhkar-timer"><div><strong>لا إله إلا الله وحده لا شريك له...</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="4">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="4">إعادة 3 دقائق</button></div>
 </div>
 </div>
 <div class="panel">
@@ -264,12 +235,30 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div id="historyList"></div>
 </div>
 </section>
-<section hidden id="struggle"><div class="panel">
- <h2>⚔️ معركة اليوم مع الهوى</h2><p class="hint">اختر معركة واحدة لهذا اليوم، واجتهد في إتمامها. إن لم تنجح اليوم، فلك فرصة جديدة غدًا.</p>
- <div class="field"><label for="battleChoice">معركة اليوم</label><select id="battleChoice">
- <option value="">اختر معركتك</option><option>ترك الهاتف نصف ساعة دون حاجة</option><option>اجتناب الغيبة وحفظ اللسان</option><option>كظم الغيظ عند الاستفزاز</option><option>إنجاز مهمة أؤجلها</option><option>غض البصر عن الحرام</option><option>ترك الإسراف في الطعام</option><option>مقاومة الكسل عن الطاعة</option><option>فعل طاعة لا تميل إليها نفسي</option></select></div>
- <button id="completeBattle" type="button">أتممت المعركة</button><p class="hint" id="battleStatus"></p></div>
- <div class="panel"><h2>🏅 سجل المعارك</h2><div id="battleHistory" class="daily-summary">لم تُنجز معارك بعد.</div></div></section>
+<section hidden="" id="struggle">
+<div class="panel">
+<h2>⚔️ معركة اليوم مع الهوى</h2>
+<p class="hint">اختر ما ستجاهد نفسك فيه اليوم. يمكنك اختيار أكثر من أمر.</p>
+<div class="struggle-list">
+<label><input id="str1" type="checkbox"/> مقاومة الاسترسال مع الأفكار السلبية المقلقة</label>
+<label><input id="str2" type="checkbox"/> مقاومة الغضب وكظم الغيظ</label>
+<label><input id="str3" type="checkbox"/> مقاومة الكسل وحب الراحة</label>
+<label><input id="str4" type="checkbox"/> ترك الجدال والكلام الذي لا فائدة منه</label>
+<label><input id="str5" type="checkbox"/> ترك شراء ما لا أحتاج إليه</label>
+<label><input id="str6" type="checkbox"/> تقليل التصفح والتعلق بالهاتف</label>
+<label><input id="str7" type="checkbox"/> مقاومة معصية أو شهوة محرمة</label>
+<label><input id="str8" type="checkbox"/> أداء واجب ثقيل على النفس</label>
+</div>
+<div class="note">الفكرة ليست تعذيب النفس أو قمع الخواطر التي ترد بغير اختيار؛ بل عدم الاسترسال مع الهوى المذموم، وتوجيه النفس إلى ما ينفع.</div>
+</div>
+<div class="panel">
+<h2>✍️ أضف معركة خاصة بك</h2>
+<p class="hint">اكتب أمرًا تعرف أن نفسك تميل إليه وتريد تدريبها على مقاومته.</p>
+<div class="inline-add"><input id="customStruggle" placeholder="مثال: عدم تأجيل عمل مهم"/><button id="addStruggle">إضافة</button></div>
+<div id="customStruggleList"></div>
+</div>
+<div class="actions"><button id="saveStruggle">حفظ معركة اليوم</button></div>
+</section>
 <section hidden="" id="review">
 <div class="panel">
 <h2>🪞 محاسبة النفس في نهاية اليوم</h2>
@@ -281,43 +270,6 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <button id="saveReview" style="width:100%">حفظ محاسبة اليوم</button>
 </div>
 </section>
-<section hidden id="library">
- <div class="panel">
-  <h2>📚 مكتبتي</h2>
-  <p class="hint">أنشئ كتبك واكتبها بابًا وفصلًا، أو أضف ملفات PDF لقراءتها. تُحفظ الكتب النصية على هذا الجهاز.</p>
-  <div class="field"><label for="newBookTitle">عنوان الكتاب الجديد</label><input id="newBookTitle" placeholder="مثال: أدواء القلوب وشفاؤها"></div>
-  <div class="field"><label for="newBookDesc">وصف مختصر (اختياري)</label><input id="newBookDesc" placeholder="موضوع الكتاب أو فكرته"></div>
-  <button id="createBook" type="button">＋ إنشاء كتاب</button>
-  <div class="field"><h3>كتبي الخاصة</h3><div id="myBooksList" class="library-list"><p class="hint">لم تنشئ كتبًا بعد.</p></div></div>
- </div>
- <div class="panel">
-  <h2>📄 إضافة كتاب PDF</h2>
-  <div class="field"><label for="pdfBookFile">اختر ملف PDF من جهازك</label><input id="pdfBookFile" type="file" accept="application/pdf"></div>
-  <div class="field"><label for="pdfBookTitle">اسم الكتاب</label><input id="pdfBookTitle" placeholder="اسم الكتاب"></div>
-  <button id="addPdfBook" type="button">إضافة إلى مكتبتي</button>
-  <div id="pdfBooksList" class="library-list"></div>
-  <div id="pdfViewerWrap" hidden class="pdf-viewer-wrap"><div class="section-head"><strong id="pdfViewerTitle">قارئ PDF</strong><button class="secondary" id="closePdfViewer" type="button">إغلاق</button></div><iframe id="pdfViewer" title="قارئ ملفات PDF" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;margin-top:10px"></iframe></div>
- </div>
- <div class="panel">
-  <h2>🖊️ محرر الكتاب</h2>
-  <p class="hint">اختر كتابًا من قائمتك، ثم أضف الأبواب والفصول واكتب محتواها. يتم الحفظ تلقائيًا بعد التعديل.</p>
-  <div id="bookEditor" hidden>
-   <div class="field"><label for="editBookTitle">عنوان الكتاب</label><input id="editBookTitle"></div>
-   <div class="field"><label for="editBookDesc">وصف الكتاب</label><input id="editBookDesc"></div>
-   <div class="actions"><button id="addChapter" type="button">＋ إضافة باب</button><button class="secondary" id="exportBook" type="button">تصدير الكتاب HTML</button><button class="danger" id="deleteBook" type="button">حذف الكتاب</button></div>
-   <div id="bookChapters"></div>
-  </div>
-  <p class="hint" id="editorEmpty">أنشئ كتابًا أو اختر كتابًا من القائمة لبدء الكتابة.</p>
- </div>
- <div class="panel">
-  <h2>📖 التفسير والبحث القرآني</h2>
-  <p class="hint">محاولة عرض موقع الباحث القرآني داخل التطبيق. إذا منع الموقع التضمين، استخدم زر الفتح الخارجي أسفل الإطار.</p>
-  <iframe src="https://tafsir.app/" title="موقع الباحث القرآني" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:72vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
-  <div class="actions"><button type="button" id="openTafsir">فتح موقع الباحث القرآني في صفحة مستقلة</button></div>
-  <p class="hint">إذا ظهرت رسالة رفض الاتصال أو بقي الإطار فارغًا، فهذا يعني أن سياسة الموقع لا تسمح بعرضه داخل تطبيق آخر؛ زر الفتح الخارجي يظل متاحًا.</p>
- </div>
-</section>
-
 <section hidden="" id="analytics">
 <div class="panel">
 <h2>📊 مقارنة الأيام والالتزام</h2>
@@ -435,7 +387,7 @@ function dayScores(d){
 }
 function renderAnalytics(){
  const range=Number($('analyticsRange')?.value||7),today=new Date();today.setHours(12,0,0,0);
- const dates=[];for(let i=range-1;i>=0;i--){const x=new Date(today);x.setDate(today.getDate()-i);dates.push(x.toLocaleDateString('en-CA'));}
+ const dates=[];for(let i=range-1;i>=0;i--){const x=new Date(today);x.setDate(today.getDate()-i);dates.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`);}
  const labels=analyticsNames.map((n,i)=>`<span class="legend-item"><i class="legend-dot" style="background:${analyticsColors[i]}"></i>${n}</span>`).join('');$('analyticsLegend').innerHTML=labels;
  $('dailyChart').innerHTML=dates.map(date=>{const d=state.days[date]||{};const scores=dayScores(d);const total=scores.reduce((a,b)=>a+b,0);const parts=scores.map((v,i)=>`<span title="${analyticsNames[i]}: ${Math.round(v*100)}%" style="height:${v*100/5}%;background:${analyticsColors[i]}"></span>`).join('');return `<div class="chart-day"><div class="stack" title="${date}">${parts}</div><small>${date.slice(5)}</small><small>${Math.round(total/5*100)}%</small></div>`}).join('');
  const latest=state.days[dates[dates.length-1]]||{};const latestScores=dayScores(latest);const msgs=analyticsNames.map((n,i)=>latestScores[i]<.999?`<div class="shortfall">⚠️ ${n}: ${latestScores[i]===0?'لم يُسجّل إنجاز اليوم':`إنجاز ${Math.round(latestScores[i]*100)}% من الهدف التقديري`}</div>`:`<div class="shortfall ok">✓ ${n}: اكتمل الهدف التقديري</div>`);$('shortfallAlerts').innerHTML=msgs.join('');
@@ -476,7 +428,34 @@ function renderProgress(){
  ];
  $('activityStats').innerHTML=activity.map(([n,v])=>`<div class="stat"><div class="small">${n}</div><div class="num">${fmt(v)}</div></div>`).join('');
 }
-$('date').value=new Date().toLocaleDateString('en-CA');$('target').value=state.target;
+function localISODate(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
+const initialToday=localISODate();
+if(!$('date').value)$('date').value=initialToday;
+$('globalDate').value=$('date').value;
+$('target').value=state.target;
+function loadSelectedDate(){
+ const selected=$('date').value;if(!selected)return;
+ const d=state.days[selected]||{};
+ dhikr.forEach(([id])=>$(id).value=Number(d[id])||0);
+ fields.forEach(id=>{if($(id))$(id).value=d[id]??''});
+ checks.forEach(id=>{if($(id))$(id).checked=!!d[id]});
+ struggleChecks.forEach(id=>{if($(id))$(id).checked=!!(d.struggles&&d.struggles[id])});
+ reviewFields.forEach(id=>{if($(id))$(id).value=d[id]??''});
+ quarterIds.forEach(id=>{if($(id))$(id).checked=!!(d.quarters&&d.quarters[id])});
+ customStruggles=Array.isArray(d.customStruggles)?d.customStruggles.slice():[];
+ if(typeof renderCustomStruggles==='function')renderCustomStruggles();
+ if(typeof updateQuarterProgress==='function')updateQuarterProgress();
+ if(typeof loadExtraForDate==='function')loadExtraForDate();
+ if(typeof syncButtons==='function')syncButtons();
+ try{renderProgress();renderHistory();renderAnalytics();}catch(e){}
+}
+$('globalDate').addEventListener('change',()=>{$('date').value=$('globalDate').value;loadSelectedDate();$('dateHelp').textContent='التاريخ المحدد: '+$('globalDate').value+' — يمكنك الرجوع إلى تاريخ اليوم بالزر.';});
+$('date').addEventListener('change',()=>{if($('globalDate').value!==$('date').value)$('globalDate').value=$('date').value;loadSelectedDate();});
+$('goToday').addEventListener('click',()=>{const t=localISODate();$('globalDate').value=t;$('date').value=t;loadSelectedDate();$('dateHelp').textContent='تم اختيار تاريخ اليوم تلقائيًا.';});
+// إذا ظل التطبيق مفتوحًا عند منتصف الليل، ينتقل تلقائيًا إلى يوم جديد ما لم يكن المستخدم يستعرض تاريخًا قديمًا.
+let observedToday=initialToday;
+function refreshCalendarDate(){const t=localISODate();if(t!==observedToday){observedToday=t;$('globalDate').value=t;$('date').value=t;loadSelectedDate();$('dateHelp').textContent='تم تحديث التاريخ تلقائيًا إلى '+t;}}
+window.addEventListener('focus',refreshCalendarDate);window.addEventListener('pageshow',refreshCalendarDate);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCalendarDate();});setInterval(refreshCalendarDate,30000);
 if(state.days[$('date').value]){dhikr.forEach(([id])=>$(id).value=Number(state.days[$('date').value][id])||0);customStruggles=Array.isArray(state.days[$('date').value].customStruggles)?state.days[$('date').value].customStruggles.slice():[];}
 $('save').onclick=()=>{
  const date=$('date').value;if(!date){alert('اختر التاريخ أولًا.');return}
@@ -509,7 +488,7 @@ $('reset').onclick=()=>{if(confirm('هل أنت متأكد من مسح كل ال
 
 // عدادات الأذكار: تعامل مع الضغطات بتفويض الأحداث حتى تعمل الأزرار بثبات، مع حفظ فوري لكل ضغطة.
 function saveDhikrCount(id){
- const date=$('date').value || new Date().toLocaleDateString('en-CA');
+ const date=$('date').value || localISODate();
  if(!$('date').value) $('date').value=date;
  const input=$(id); if(!input) return;
  const value=Math.max(0,Math.floor(Number(input.value)||0));
@@ -593,7 +572,7 @@ renderProgress();
  if(!input||!add||!host)return;
  let tasks=[];try{tasks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){tasks=[]}
  const save=()=>localStorage.setItem(KEY,JSON.stringify(tasks));
- const date=()=>document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');
+ const date=()=>document.getElementById('date')?.value||localISODate();
  function render(){
   const today=date();
   host.innerHTML=tasks.length?tasks.map(t=>`<div class="custom-item" style="justify-content:space-between;gap:10px"><label style="display:flex;align-items:center;gap:9px;flex:1"><input type="checkbox" data-general-done="${esc(t.id)}" ${(t.doneDates||[]).includes(today)?'checked':''} style="width:auto"><span style="${(t.doneDates||[]).includes(today)?'text-decoration:line-through;opacity:.65':''}">${esc(t.text)}</span></label><button type="button" class="danger" data-general-delete="${esc(t.id)}">حذف</button></div>`).join(''):'<p class="hint">لم تضف مهام بعد. اكتب أول مهمة بالأعلى.</p>';
@@ -731,90 +710,5 @@ renderProgress();
   loadDate();
 })();
 </script>
-
-<script>
-(function(){
- const KEY='rahilati_program_levels_v1',names={quran:'القرآن الكريم',dhikr:'الذكر',tafsir:'قراءة التفسير',qiyam:'قيام الليل'},mins=[15,30,45,60],pts=[1,2,3,4],$=id=>document.getElementById(id);
- let data={days:{},timers:{}};try{data=Object.assign(data,JSON.parse(localStorage.getItem(KEY))||{});}catch(e){}
- data.days=data.days||{};data.timers=data.timers||{};let intervals={};
- const date=()=> $('date')?.value||new Date().toLocaleDateString('en-CA');
- const day=()=>data.days[date()]||(data.days[date()]={levels:{},battle:null});
- const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
- const done=(d,k)=>Number(d.levels?.[k]||0),rem=t=>t.endAt?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):Math.max(0,t.remaining||0);
- const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
- const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function stop(k){if(intervals[k])clearInterval(intervals[k]);delete intervals[k]}
- function renderBattles(){let a=Object.entries(data.days).filter(([,d])=>d.battle).sort((x,y)=>y[0].localeCompare(x[0]));$('battleHistory').innerHTML=a.length?a.map(([dt,d])=>`<p><strong>${esc(dt)}</strong> — ${esc(d.battle)}</p>`).join(''):'لم تُنجز معارك بعد.'}
- function render(){
-  let d=day(),total=0,count=0;
-  document.querySelectorAll('[data-program]').forEach(card=>{
-   let k=card.dataset.program,n=done(d,k);card.querySelector('.level-list').innerHTML=mins.map((m,i)=>`<div class="level-row"><span>المستوى ${i+1} · ${m} دقيقة · ${pts[i]} نقطة</span><button type="button" data-level="${k}" data-number="${i+1}" ${n>=i+1||n!==i?'disabled':''}>${n>=i+1?'✓ مكتمل':n===i?'إتمام المستوى':'مغلق'}</button></div>`).join('');
-   total+=pts.slice(0,n).reduce((a,b)=>a+b,0);count+=n;
-   let t=data.timers[k]||{remaining:900,endAt:null,level:n+1};$('clock-'+k).textContent=clock(rem(t));$('status-'+k).textContent=n===4?'أكملت المستويات الأربعة':n?`آخر مستوى مكتمل: ${n} · المستوى التالي: ${n+1}`:'ابدأ بالمستوى الأول';
-  });
-  $('programPoints').textContent=total;$('programDone').textContent=count+' / 16';
-  let lines=Object.entries(names).filter(([k])=>done(d,k)>0).map(([k,v])=>`${v}: ${done(d,k)} مستوى`).join('<br>');
-  $('todaySummary').innerHTML=(lines||'لم تسجل إنجازات بعد.')+(d.battle?`<br>معركة اليوم: ${esc(d.battle)}`:'');
-  $('battleStatus').textContent=d.battle?'أتممت معركة اليوم: '+d.battle:'لم تسجل معركة مكتملة اليوم.';renderBattles();
- }
- function tick(k){let t=data.timers[k];if(!t)return;let n=rem(t);$('clock-'+k).textContent=clock(n);if(n===0&&t.endAt){t.endAt=null;t.remaining=0;save();stop(k);$('status-'+k).textContent='انتهى الوقت؛ اضغط إتمام المستوى لتسجيله.';}}
- document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
-  let k=b.dataset.start,d=day(),lv=done(d,k)+1;if(lv>4)return;let t=data.timers[k]||{};
-  if(t.endAt){t.remaining=rem(t);t.endAt=null;stop(k)}
-  if(!t.remaining||t.level!==lv)t.remaining=mins[lv-1]*60;
-  t.level=lv;t.endAt=Date.now()+t.remaining*1000;data.timers[k]=t;save();stop(k);intervals[k]=setInterval(()=>tick(k),500);tick(k);
- });
- document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{let k=b.dataset.reset,lv=Math.min(4,done(day(),k)+1);stop(k);data.timers[k]={remaining:mins[lv-1]*60,endAt:null,level:lv};save();render()});
- $('worshipCards').addEventListener('click',e=>{
-  let b=e.target.closest('[data-level]');if(!b)return;let k=b.dataset.level,lv=Number(b.dataset.number),d=day(),t=data.timers[k];
-  if(done(d,k)!==lv-1)return;if(!t||t.level!==lv||rem(t)>0){alert('أكمل وقت المستوى بالمؤقت أولًا.');return}
-  d.levels[k]=lv;stop(k);data.timers[k]={remaining:mins[Math.min(lv,3)-1]*60,endAt:null,level:Math.min(lv+1,4)};save();render();
- });
- $('completeBattle').onclick=()=>{let v=$('battleChoice').value;if(!v){alert('اختر معركة اليوم أولًا.');return}let d=day();if(d.battle){alert('سجلت معركة اليوم بالفعل. حاول معركة جديدة غدًا.');return}d.battle=v;save();$('battleChoice').value='';render()};
- $('saveCharity').onclick=()=>{let d=day();d.charityAmount=$('charityAmountNew').value.trim();d.charityNotes=$('charityNotesNew').value.trim();save();$('charityStatus').textContent=d.charityAmount||d.charityNotes?'تم حفظ الصدقة لهذا اليوم.':'اكتب تفاصيل الصدقة أولًا.'};
- function loadCharity(){let d=data.days[date()]||{};$('charityAmountNew').value=d.charityAmount||'';$('charityNotesNew').value=d.charityNotes||''}
- $('date')?.addEventListener('change',()=>{render();loadCharity()});
- Object.keys(data.timers).forEach(k=>{if(data.timers[k]?.endAt)intervals[k]=setInterval(()=>tick(k),500)});
- render();loadCharity();
-})();
-</script>
-
-<script>
-// مكتبة رحلتي: كتب نصية منظمة + ملفات PDF محفوظة في IndexedDB.
-(function(){
- const STORE='rahilati_personal_library_v1', DB='rahilati_library_files_v1', TABLE='pdfs';
- const $=id=>document.getElementById(id); let books=[],activeId=null,pdfUrls={};
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const save=()=>localStorage.setItem(STORE,JSON.stringify(books));
- try{books=JSON.parse(localStorage.getItem(STORE))||[]}catch(e){books=[]}
- const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
- function dbOpen(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('المتصفح لا يدعم التخزين المحلي للملفات'));return}const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(TABLE))req.result.createObjectStore(TABLE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
- async function dbPut(item){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(TABLE,'readwrite');tx.objectStore(TABLE).put(item);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
- async function dbGet(id){const db=await dbOpen();return new Promise((res,rej)=>{const r=db.transaction(TABLE).objectStore(TABLE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
- async function dbDelete(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(TABLE,'readwrite');tx.objectStore(TABLE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
- function renderBooks(){ $('myBooksList').innerHTML=books.length?books.map(b=>`<div class="library-item"><div><strong>${esc(b.title)}</strong><small>${(b.chapters||[]).length} أبواب</small></div><div class="library-item-actions"><button type="button" data-open-book="${b.id}">فتح وتحرير</button></div></div>`).join(''):'<p class="hint">لم تنشئ كتبًا بعد.</p>'; }
- function renderPdfList(){let list=[];try{list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[]}catch(e){} $('pdfBooksList').innerHTML=list.length?list.map(f=>`<div class="library-item"><div><strong>${esc(f.title)}</strong><small>ملف PDF</small></div><div class="library-item-actions"><button type="button" data-open-pdf="${f.id}">قراءة</button><button type="button" class="danger" data-delete-pdf="${f.id}">حذف</button></div></div>`).join(''):'<p class="hint">لم تضف ملفات PDF بعد.</p>'; }
- function renderChapters(){const b=books.find(x=>x.id===activeId);if(!b)return;$('bookChapters').innerHTML=(b.chapters||[]).map((c,i)=>`<div class="chapter-editor" data-chapter="${c.id}"><div class="field"><label>عنوان الباب ${i+1}</label><input data-chapter-title="${c.id}" value="${esc(c.title)}" placeholder="عنوان الباب"></div><div class="field"><label>محتوى الباب / الفصل</label><textarea data-chapter-body="${c.id}" placeholder="اكتب هنا...">${esc(c.body||'')}</textarea></div><div class="chapter-actions"><button type="button" class="secondary" data-add-section="${c.id}">＋ إضافة فصل فرعي</button><button type="button" class="danger" data-remove-chapter="${c.id}">حذف الباب</button></div><div class="subsections">${(c.sections||[]).map((q,j)=>`<div class="chapter-editor"><label>الفصل ${j+1}</label><input data-section-title="${c.id}|${q.id}" value="${esc(q.title)}" placeholder="عنوان الفصل"><textarea data-section-body="${c.id}|${q.id}" placeholder="اكتب محتوى الفصل">${esc(q.body||'')}</textarea><button type="button" class="danger" data-remove-section="${c.id}|${q.id}">حذف الفصل</button></div>`).join('')}</div></div>`).join('')||'<p class="hint">أضف الباب الأول لتبدأ الكتابة.</p>'; }
- function openBook(id){activeId=id;const b=books.find(x=>x.id===id);if(!b)return;$('bookEditor').hidden=false;$('editorEmpty').hidden=true;$('editBookTitle').value=b.title;$('editBookDesc').value=b.description||'';renderChapters();document.getElementById('bookEditor').scrollIntoView({behavior:'smooth',block:'start'});}
- function persistEditor(){const b=books.find(x=>x.id===activeId);if(!b)return;b.title=$('editBookTitle').value;b.description=$('editBookDesc').value;document.querySelectorAll('[data-chapter-title]').forEach(el=>{const c=b.chapters.find(x=>x.id===el.dataset.chapterTitle);if(c)c.title=el.value});document.querySelectorAll('[data-chapter-body]').forEach(el=>{const c=b.chapters.find(x=>x.id===el.dataset.chapterBody);if(c)c.body=el.value});document.querySelectorAll('[data-section-title]').forEach(el=>{const [cid,sid]=el.dataset.sectionTitle.split('|');const c=b.chapters.find(x=>x.id===cid),q=c?.sections?.find(x=>x.id===sid);if(q)q.title=el.value});document.querySelectorAll('[data-section-body]').forEach(el=>{const [cid,sid]=el.dataset.sectionBody.split('|');const c=b.chapters.find(x=>x.id===cid),q=c?.sections?.find(x=>x.id===sid);if(q)q.body=el.value});save();renderBooks();}
- $('createBook').addEventListener('click',()=>{const title=$('newBookTitle').value.trim();if(!title){alert('اكتب عنوان الكتاب أولًا.');return}const b={id:makeId(),title,description:$('newBookDesc').value.trim(),chapters:[],createdAt:new Date().toISOString()};books.unshift(b);save();$('newBookTitle').value='';$('newBookDesc').value='';renderBooks();openBook(b.id)});
- $('myBooksList').addEventListener('click',e=>{const b=e.target.closest('[data-open-book]');if(b)openBook(b.dataset.openBook)});
- $('bookEditor').addEventListener('input',()=>{persistEditor()});
- $('addChapter').addEventListener('click',()=>{const b=books.find(x=>x.id===activeId);if(!b)return;b.chapters.push({id:makeId(),title:'باب جديد',body:'',sections:[]});save();renderChapters();renderBooks()});
- $('bookChapters').addEventListener('click',e=>{const b=books.find(x=>x.id===activeId);if(!b)return;const add=e.target.closest('[data-add-section]');if(add){const c=b.chapters.find(x=>x.id===add.dataset.addSection);c.sections=c.sections||[];c.sections.push({id:makeId(),title:'فصل جديد',body:''});save();renderChapters();return}const rc=e.target.closest('[data-remove-chapter]');if(rc&&confirm('حذف هذا الباب وكل فصوله؟')){b.chapters=b.chapters.filter(x=>x.id!==rc.dataset.removeChapter);save();renderChapters();renderBooks();return}const rs=e.target.closest('[data-remove-section]');if(rs){const [cid,sid]=rs.dataset.removeSection.split('|'),c=b.chapters.find(x=>x.id===cid);c.sections=c.sections.filter(x=>x.id!==sid);save();renderChapters()}});
- $('deleteBook').addEventListener('click',()=>{if(!activeId||!confirm('هل تريد حذف الكتاب نهائيًا من هذا الجهاز؟'))return;books=books.filter(x=>x.id!==activeId);activeId=null;save();$('bookEditor').hidden=true;$('editorEmpty').hidden=false;renderBooks()});
- $('exportBook').addEventListener('click',()=>{persistEditor();const b=books.find(x=>x.id===activeId);if(!b)return;const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>'+esc(b.title)+'</title><body style="font-family:Tahoma,Arial;max-width:850px;margin:40px auto;line-height:2"><h1>'+esc(b.title)+'</h1><p>'+esc(b.description)+'</p>'+(b.chapters||[]).map(c=>'<h2>'+esc(c.title)+'</h2><p>'+esc(c.body).replace(/\n/g,'<br>')+'</p>'+(c.sections||[]).map(q=>'<h3>'+esc(q.title)+'</h3><p>'+esc(q.body).replace(/\n/g,'<br>')+'</p>').join('')).join('')+'</body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(b.title||'book')+'.html';a.click();URL.revokeObjectURL(url)});
- $('addPdfBook').addEventListener('click',async()=>{const f=$('pdfBookFile').files[0];if(!f){alert('اختر ملف PDF أولًا.');return}if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){alert('الملف يجب أن يكون بصيغة PDF.');return}const id=makeId();try{await dbPut({id,name:f.name,type:f.type||'application/pdf',blob:f});let list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[];list.unshift({id,title:$('pdfBookTitle').value.trim()||f.name});localStorage.setItem(STORE+'_pdfmeta',JSON.stringify(list));$('pdfBookFile').value='';$('pdfBookTitle').value='';renderPdfList();alert('تمت إضافة الكتاب إلى مكتبتك على هذا الجهاز.')}catch(err){alert('تعذر حفظ الملف. قد تكون مساحة التخزين غير كافية.')}});
- $('pdfBooksList').addEventListener('click',async e=>{const op=e.target.closest('[data-open-pdf]');if(op){try{const f=await dbGet(op.dataset.openPdf);if(!f)throw new Error();if(pdfUrls.current)URL.revokeObjectURL(pdfUrls.current);pdfUrls.current=URL.createObjectURL(f.blob);$('pdfViewer').src=pdfUrls.current;$('pdfViewerTitle').textContent=f.name;$('pdfViewerWrap').hidden=false;$('pdfViewerWrap').scrollIntoView({behavior:'smooth'})}catch(err){alert('تعذر فتح ملف PDF المحفوظ.')}}const del=e.target.closest('[data-delete-pdf]');if(del&&confirm('حذف ملف PDF من المكتبة؟')){await dbDelete(del.dataset.deletePdf);let list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[];localStorage.setItem(STORE+'_pdfmeta',JSON.stringify(list.filter(x=>x.id!==del.dataset.deletePdf)));renderPdfList()}});
- $('closePdfViewer').addEventListener('click',()=>{$('pdfViewer').src='about:blank';$('pdfViewerWrap').hidden=true;if(pdfUrls.current){URL.revokeObjectURL(pdfUrls.current);pdfUrls.current=null}});
- $('openTafsir').addEventListener('click',()=>window.open('https://tafsir.app/','_blank','noopener,noreferrer'));
- renderBooks();renderPdfList();
- // حفظ اختيار الأذكار لكل تاريخ بشكل مستقل.
- const choicesKey='rahilati_adhkar_choices_v1';function loadChoices(){let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.checked=!!all[date]?.includes(Number(el.dataset.adhkarChoice)))}
- document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.addEventListener('change',()=>{let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');all[date]=Array.from(document.querySelectorAll('[data-adhkar-choice]:checked')).map(x=>Number(x.dataset.adhkarChoice));localStorage.setItem(choicesKey,JSON.stringify(all))}));
- document.getElementById('date')?.addEventListener('change',loadChoices);loadChoices();
-})();
-</script>
-
 </body>
 </html>
