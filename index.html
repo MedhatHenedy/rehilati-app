@@ -582,12 +582,12 @@ $('clearSport').onclick=()=>{if(!confirm('تمسح بيانات الرياضة �
 $('saveSpeech').onclick=()=>{const date=$('date').value,d=state.days[date]||{};const useful=Math.floor(Number($('usefulSpeech').value)||0),bad=Math.floor(Number($('badSpeech').value)||0);if(useful<0||bad<0){alert('الأعداد لا يمكن أن تكون سالبة');return}d.usefulSpeech=useful;d.badSpeech=bad;d.speechGoodNotes=$('speechGoodNotes').value.trim();d.speechReview=$('speechReview').value.trim();d.speechGoal=$('speechGoal').value;state.days[date]=d;persist();loadExtraForDate();alert('تم حفظ محاسبة الكلام');};
 $('usefulSpeech').oninput=()=>$('usefulCount').textContent=fmt($('usefulSpeech').value);$('badSpeech').oninput=()=>$('badCount').textContent=fmt($('badSpeech').value);
 
-// مزامنة التاريخ: تحميل سجل اليوم المختار وتحديثه تلقائيًا عند دخول يوم جديد.
+// مزامنة التاريخ: اختيار يدوي، رجوع لليوم، وتحديث تلقائي وفق التاريخ المحلي.
 function isoLocalDate(d=new Date()){
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 function loadSelectedDay(){
- const date=$('date').value||isoLocalDate();$('date').value=date;
+ const date=$('date').value || isoLocalDate(); $('date').value=date;
  const d=state.days[date]||{};
  dhikr.forEach(([id])=>{if($(id))$(id).value=Number(d[id])||0;});
  fields.forEach(id=>{if($(id))$(id).value=d[id]??'';});
@@ -603,17 +603,24 @@ function loadSelectedDay(){
  if(typeof renderAnalytics==='function')renderAnalytics();
  if(typeof renderHistory==='function')renderHistory();
  document.dispatchEvent(new CustomEvent('rahilati-date-changed',{detail:{date}}));
- const hint=$('selectedDateHint');if(hint)hint.textContent=date===isoLocalDate()?'أنت تسجل إنجازات اليوم.':'أنت تعرض سجل يوم '+date+'؛ اضغط «العودة إلى اليوم» للرجوع.';
+ const hint=$('selectedDateHint');
+ if(hint)hint.textContent=date===isoLocalDate()?'أنت تسجل إنجازات اليوم.':`أنت تعرض سجل يوم ${date}؛ اضغط «العودة إلى اليوم» للرجوع.`;
 }
+function goToToday(){ $('date').value=isoLocalDate(); loadSelectedDay(); }
 $('date').addEventListener('change',loadSelectedDay);
-$('goToday').addEventListener('click',()=>{$('date').value=isoLocalDate();loadSelectedDay();});
+$('date').addEventListener('input',()=>{ if($('date').value) loadSelectedDay(); });
+$('goToday').addEventListener('click',goToToday);
 let lastLocalDate=isoLocalDate();
-function checkLocalDay(){const now=isoLocalDate();if(now!==lastLocalDate){lastLocalDate=now;$('date').value=now;loadSelectedDay();}}
-setInterval(checkLocalDay,30000);
+function checkLocalDay(){
+ const now=isoLocalDate();
+ if(now!==lastLocalDate){lastLocalDate=now;goToToday();}
+}
+// فحص متكرر مع إعادة الفحص عند الرجوع للتطبيق أو فتحه من الخلفية.
+setInterval(checkLocalDay,5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkLocalDay();});
 window.addEventListener('focus',checkLocalDay);
-// تحديث تاريخ البداية بصيغة محلية ثابتة بدل اختلاف تنسيق المتصفح.
-if(!$('date').value)$('date').value=isoLocalDate();
+window.addEventListener('pageshow',checkLocalDay);
+$('date').value=isoLocalDate();
 loadSelectedDay();
 
 renderProgress();
@@ -723,7 +730,7 @@ renderProgress();
   });
   ['morningDone','eveningDone'].forEach(k=>{const el=document.getElementById(k);if(el)el.checked=!!d.quickDone?.[k]||!!d[k];});
  }
- document.getElementById('date').addEventListener('change',syncButtons);
+ document.addEventListener('rahilati-date-changed',syncButtons);
  // دعم زر الإنجاز مع تغيير التاريخ دون فقد حالة كل يوم.
  const saveButton=document.getElementById('save'); if(saveButton) saveButton.addEventListener('click',()=>setTimeout(()=>{syncButtons();if(typeof renderProgress==='function')renderProgress();if(typeof renderAnalytics==='function')renderAnalytics();},0));
  syncButtons();
@@ -762,7 +769,7 @@ renderProgress();
   ['dh1','dh2','dh3','dh4','dh5'].forEach(id=>{
     document.addEventListener('change',e=>{if(e.target?.id===id)saveValue(id,e.target.value);},true);
   });
-  document.getElementById('date')?.addEventListener('change',loadDate);
+  document.addEventListener('rahilati-date-changed',loadDate);
   loadDate();
 })();
 </script>
@@ -808,7 +815,7 @@ renderProgress();
  $('completeBattle').onclick=()=>{let v=$('battleChoice').value;if(!v){alert('اختر معركة اليوم أولًا.');return}let d=day();if(d.battle){alert('سجلت معركة اليوم بالفعل. حاول معركة جديدة غدًا.');return}d.battle=v;save();$('battleChoice').value='';render()};
  $('saveCharity').onclick=()=>{let d=day();d.charityAmount=$('charityAmountNew').value.trim();d.charityNotes=$('charityNotesNew').value.trim();save();$('charityStatus').textContent=d.charityAmount||d.charityNotes?'تم حفظ الصدقة لهذا اليوم.':'اكتب تفاصيل الصدقة أولًا.'};
  function loadCharity(){let d=data.days[date()]||{};$('charityAmountNew').value=d.charityAmount||'';$('charityNotesNew').value=d.charityNotes||''}
- $('date')?.addEventListener('change',()=>{render();loadCharity()});
+ document.addEventListener('rahilati-date-changed',()=>{render();loadCharity()});
  Object.keys(data.timers).forEach(k=>{if(data.timers[k]?.endAt)intervals[k]=setInterval(()=>tick(k),500)});
  render();loadCharity();
 })();
@@ -847,7 +854,7 @@ renderProgress();
  // حفظ اختيار الأذكار لكل تاريخ بشكل مستقل.
  const choicesKey='rahilati_adhkar_choices_v1';function loadChoices(){let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.checked=!!all[date]?.includes(Number(el.dataset.adhkarChoice)))}
  document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.addEventListener('change',()=>{let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');all[date]=Array.from(document.querySelectorAll('[data-adhkar-choice]:checked')).map(x=>Number(x.dataset.adhkarChoice));localStorage.setItem(choicesKey,JSON.stringify(all))}));
- document.getElementById('date')?.addEventListener('change',loadChoices);loadChoices();
+ document.addEventListener('rahilati-date-changed',loadChoices);loadChoices();
 })();
 </script>
 
