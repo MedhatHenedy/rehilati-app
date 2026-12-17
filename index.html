@@ -120,6 +120,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 </header>
 <nav>
 <button class="active" data-page="worship">العبادات</button>
+<button data-page="progress">🏆 الإنجازات</button>
 <button data-page="struggle">مخالفة الهوى</button>
 <button data-page="charity">الصدقة</button>
 <button data-page="sport">الرياضة</button>
@@ -300,6 +301,15 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <button id="addPdfBook" type="button">إضافة إلى مكتبتي</button>
 <div class="library-list" id="pdfBooksList"></div>
 <div class="pdf-viewer-wrap" hidden="" id="pdfViewerWrap"><div class="section-head"><strong id="pdfViewerTitle">قارئ PDF</strong><button class="secondary" id="closePdfViewer" type="button">إغلاق</button></div><iframe id="pdfViewer" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;margin-top:10px" title="قارئ ملفات PDF"></iframe></div>
+<div class="pdf-viewer-wrap" hidden="" id="htmlViewerWrap"><div class="section-head"><strong id="htmlViewerTitle">قارئ HTML</strong><button class="secondary" id="closeHtmlViewer" type="button">إغلاق</button></div><iframe id="htmlViewer" sandbox="" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff" title="معاينة ملف HTML"></iframe></div>
+</div>
+<div class="panel">
+<h2>🌐 استيراد كتاب HTML</h2>
+<p class="hint">استورد ملف HTML من جهازك ليُحفظ في مكتبتك ويمكنك فتحه للقراءة. يُفضّل أن يكون الملف مستقلًا ويحتوي على تنسيقاته وصوره داخله.</p>
+<div class="field"><label for="htmlBookFile">اختر ملف HTML</label><input accept=".html,.htm,text/html" id="htmlBookFile" type="file"/></div>
+<div class="field"><label for="htmlBookTitle">اسم الكتاب (اختياري)</label><input id="htmlBookTitle" placeholder="سيُستخدم عنوان الملف تلقائيًا"/></div>
+<button id="addHtmlBook" type="button">استيراد إلى مكتبتي</button>
+<div class="library-list" id="htmlBooksList"></div>
 </div>
 <div class="panel">
 <h2>🖊️ محرر الكتاب</h2>
@@ -334,11 +344,16 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 </section>
 <section hidden="" id="progress">
 <div class="panel">
-<h2>📊 ملخص التقدم في الأذكار</h2>
+<h2>🏆 إنجازاتي وإجمالي الذكر</h2>
+<p class="hint">هنا ترى مجموع ما سجلته من الأذكار، وعدد الأيام التي أديت فيها كل عبادة، وسلسلة الاستمرار الحالية وأطول سلسلة وصلت إليها.</p>
 <div class="cards" id="stats"></div>
 </div>
 <div class="panel">
-<h2>📅 إجمالي نشاطك</h2>
+<h2>🔥 سلاسل الاستمرار في العبادات</h2>
+<div class="cards" id="streakStats"></div>
+</div>
+<div class="panel">
+<h2>📅 عدد الأيام التي أديت فيها كل عبادة</h2>
 <div class="cards" id="activityStats"></div>
 </div>
 </section>
@@ -443,35 +458,37 @@ function renderAnalytics(){
 $('analyticsRange').onchange=renderAnalytics;
 
 function renderProgress(){
- const host=$('stats');host.innerHTML=dhikr.map(([id,name])=>{
+ const host=$('stats');
+ host.innerHTML=dhikr.map(([id,name])=>{
   const done=total(id),left=Math.max(0,state.target-done),pct=Math.min(100,done/(state.target||1)*100);
-  return `<div class="stat"><div class="small">${esc(name)}</div><div class="num">${fmt(done)}</div><div class="small">الإجمالي من جميع الأيام</div><div class="small">المتبقي: ${fmt(left)} من ${fmt(state.target)}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
+  return `<div class="stat"><div class="small">${esc(name)}</div><div class="num">${fmt(done)}</div><div class="small">إجمالي الذكر من جميع الأيام</div><div class="small">أيام تم فيها هذا الذكر: ${fmt(Object.keys(state.days).filter(day=>Number(state.days[day][id])>0).length)}</div><div class="small">المتبقي: ${fmt(left)} من ${fmt(state.target)}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
  }).join('');
- const days=Object.keys(state.days),sumDays=days.length;
+ const days=Object.keys(state.days).sort();
+ const doneFor=(date,key)=>{const d=state.days[date]||{},q=d.quickDone||{};switch(key){
+  case 'dhikr': return dhikr.some(([id])=>Number(d[id])>0)||Object.keys(q).some(k=>/^dh\d+$/.test(k)&&q[k]);
+  case 'quran': return Number(d.quranAmount)>0||!!String(d.quranNotes||'').trim()||!!q.quran;
+  case 'tafsir': return !!String(d.tafsirTopic||'').trim()||!!String(d.tafsirNotes||'').trim()||!!q.tafsir;
+  case 'qiyam': return Number(d.qiyam)>0||!!q.qiyam;
+  case 'nawafil': return Number(d.nawafil)>0||!!q.nawafil;
+  case 'morning': return !!d.morningDone;
+  case 'evening': return !!d.eveningDone;
+  case 'charity': return !!String(d.charityAmount||'').trim()||!!String(d.charityNotes||'').trim()||!!q.charity;
+  default:return false;
+ }};
+ const habits=[['الذكر','dhikr'],['القرآن الكريم','quran'],['التفسير','tafsir'],['قيام الليل','qiyam'],['النوافل','nawafil'],['أذكار الصباح','morning'],['أذكار المساء','evening'],['الصدقة','charity']];
+ const today=new Date();today.setHours(12,0,0,0);const todayKey=today.toLocaleDateString('en-CA');
+ const streak=(key)=>{const activeDates=days.filter(d=>doneFor(d,key));let longest=0,run=0,prev=null;for(const d of activeDates){const cur=new Date(d+'T12:00:00');if(prev){const gap=(cur-prev)/86400000;run=gap===1?run+1:1}else run=1;longest=Math.max(longest,run);prev=cur;}let current=0;const startDate=new Date(today);if(!doneFor(todayKey,key))startDate.setDate(startDate.getDate()-1);let cursor=new Date(startDate);while(doneFor(cursor.toLocaleDateString('en-CA'),key)){current++;cursor.setDate(cursor.getDate()-1);}return {count:activeDates.length,longest,current};};
+ $('streakStats').innerHTML=habits.map(([name,key])=>{const st=streak(key);return `<div class="stat"><div class="small">${name}</div><div class="num">${fmt(st.current)} يوم</div><div class="small">السلسلة الحالية</div><div class="small">أطول سلسلة: <strong>${fmt(st.longest)} يوم</strong></div><div class="small">إجمالي أيام الإنجاز: ${fmt(st.count)}</div></div>`}).join('');
  const activity=[
-  ['أيام بها تسجيل',sumDays],
-  ['أيام سُجّل فيها قرآن',days.filter(x=>state.days[x].quranAmount||state.days[x].quranNotes).length],
-  ['أيام سُجّل فيها تفسير',days.filter(x=>state.days[x].tafsirTopic||state.days[x].tafsirNotes).length],
-  ['أيام أذكار الصباح',days.filter(x=>state.days[x].morningDone).length],
-  ['أيام أذكار المساء',days.filter(x=>state.days[x].eveningDone).length],
-  ['أيام بها صدقة',days.filter(x=>state.days[x].charityAmount||state.days[x].charityNotes).length],
-  ['أيام بها نوافل',days.filter(x=>Number(state.days[x].nawafil)>0).length],
-  ['أيام بها قيام ليل',days.filter(x=>Number(state.days[x].qiyam)>0||state.days[x].quickDone?.qiyam).length],
-  ['أيام أُنجز فيها الذكر الأول',days.filter(x=>state.days[x].quickDone?.dh1).length],
-  ['أيام أُنجز فيها الذكر الثاني',days.filter(x=>state.days[x].quickDone?.dh2).length],
-  ['أيام أُنجز فيها الذكر الثالث',days.filter(x=>state.days[x].quickDone?.dh3).length],
-  ['أيام أُنجز فيها الاستغفار',days.filter(x=>state.days[x].quickDone?.dh4).length],
-  ['أيام أُنجزت فيها الصلاة على النبي',days.filter(x=>state.days[x].quickDone?.dh5).length],
-  ['أيام أُنجز فيها ذكر المستوى الثاني الأول',days.filter(x=>state.days[x].quickDone?.dh6).length],
-  ['أيام أُنجز فيها ذكر المستوى الثاني الثاني',days.filter(x=>state.days[x].quickDone?.dh7).length],
-  ['أيام أُنجز فيها ذكر المستوى الثاني الثالث',days.filter(x=>state.days[x].quickDone?.dh8).length],
-  ['أيام أُنجز فيها القرآن',days.filter(x=>state.days[x].quickDone?.quran).length],
-  ['أيام أُنجز فيها التفسير',days.filter(x=>state.days[x].quickDone?.tafsir).length],
-  ['أيام أُنجزت فيها الصدقة',days.filter(x=>state.days[x].quickDone?.charity).length],
-  ['أيام أُنجزت فيها النوافل',days.filter(x=>state.days[x].quickDone?.nawafil).length],
-  ['أيام أُنجز فيها قيام الليل',days.filter(x=>state.days[x].quickDone?.qiyam).length],
-  ['أيام أُنجزت فيها أعمال صالحة أخرى',days.filter(x=>state.days[x].quickDone?.goodDeeds).length],
-  ['إنجازات سريعة مسجلة',days.reduce((n,x)=>n+Object.values(state.days[x].quickDone||{}).filter(Boolean).length,0)]
+  ['أيام بها تسجيل',days.length],
+  ['أيام سُجّل فيها قرآن',days.filter(x=>doneFor(x,'quran')).length],
+  ['أيام سُجّل فيها تفسير',days.filter(x=>doneFor(x,'tafsir')).length],
+  ['أيام أذكار الصباح',days.filter(x=>doneFor(x,'morning')).length],
+  ['أيام أذكار المساء',days.filter(x=>doneFor(x,'evening')).length],
+  ['أيام بها صدقة',days.filter(x=>doneFor(x,'charity')).length],
+  ['أيام بها نوافل',days.filter(x=>doneFor(x,'nawafil')).length],
+  ['أيام بها قيام ليل',days.filter(x=>doneFor(x,'qiyam')).length],
+  ['أيام بها ذكر',days.filter(x=>doneFor(x,'dhikr')).length]
  ];
  $('activityStats').innerHTML=activity.map(([n,v])=>`<div class="stat"><div class="small">${n}</div><div class="num">${fmt(v)}</div></div>`).join('');
 }
@@ -786,7 +803,7 @@ renderProgress();
 // مكتبة رحلتي: كتب نصية منظمة + ملفات PDF محفوظة في IndexedDB.
 (function(){
  const STORE='rahilati_personal_library_v1', DB='rahilati_library_files_v1', TABLE='pdfs';
- const $=id=>document.getElementById(id); let books=[],activeId=null,pdfUrls={};
+ const $=id=>document.getElementById(id); let books=[],activeId=null,pdfUrls={};let htmlUrl=null;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const save=()=>localStorage.setItem(STORE,JSON.stringify(books));
  try{books=JSON.parse(localStorage.getItem(STORE))||[]}catch(e){books=[]}
@@ -797,6 +814,7 @@ renderProgress();
  async function dbDelete(id){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction(TABLE,'readwrite');tx.objectStore(TABLE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
  function renderBooks(){ $('myBooksList').innerHTML=books.length?books.map(b=>`<div class="library-item"><div><strong>${esc(b.title)}</strong><small>${(b.chapters||[]).length} أبواب</small></div><div class="library-item-actions"><button type="button" data-open-book="${b.id}">فتح وتحرير</button></div></div>`).join(''):'<p class="hint">لم تنشئ كتبًا بعد.</p>'; }
  function renderPdfList(){let list=[];try{list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[]}catch(e){} $('pdfBooksList').innerHTML=list.length?list.map(f=>`<div class="library-item"><div><strong>${esc(f.title)}</strong><small>ملف PDF</small></div><div class="library-item-actions"><button type="button" data-open-pdf="${f.id}">قراءة</button><button type="button" class="danger" data-delete-pdf="${f.id}">حذف</button></div></div>`).join(''):'<p class="hint">لم تضف ملفات PDF بعد.</p>'; }
+ function renderHtmlList(){let list=[];try{list=JSON.parse(localStorage.getItem(STORE+'_htmlmeta'))||[]}catch(e){} $('htmlBooksList').innerHTML=list.length?list.map(f=>`<div class="library-item"><div><strong>${esc(f.title)}</strong><small>ملف HTML</small></div><div class="library-item-actions"><button type="button" data-open-html="${f.id}">معاينة</button><button type="button" class="danger" data-delete-html="${f.id}">حذف</button></div></div>`).join(''):'<p class="hint">لم تستورد ملفات HTML بعد.</p>'; }
  function renderChapters(){const b=books.find(x=>x.id===activeId);if(!b)return;$('bookChapters').innerHTML=(b.chapters||[]).map((c,i)=>`<div class="chapter-editor" data-chapter="${c.id}"><div class="field"><label>عنوان الباب ${i+1}</label><input data-chapter-title="${c.id}" value="${esc(c.title)}" placeholder="عنوان الباب"></div><div class="field"><label>محتوى الباب / الفصل</label><textarea data-chapter-body="${c.id}" placeholder="اكتب هنا...">${esc(c.body||'')}</textarea></div><div class="chapter-actions"><button type="button" class="secondary" data-add-section="${c.id}">＋ إضافة فصل فرعي</button><button type="button" class="danger" data-remove-chapter="${c.id}">حذف الباب</button></div><div class="subsections">${(c.sections||[]).map((q,j)=>`<div class="chapter-editor"><label>الفصل ${j+1}</label><input data-section-title="${c.id}|${q.id}" value="${esc(q.title)}" placeholder="عنوان الفصل"><textarea data-section-body="${c.id}|${q.id}" placeholder="اكتب محتوى الفصل">${esc(q.body||'')}</textarea><button type="button" class="danger" data-remove-section="${c.id}|${q.id}">حذف الفصل</button></div>`).join('')}</div></div>`).join('')||'<p class="hint">أضف الباب الأول لتبدأ الكتابة.</p>'; }
  function openBook(id){activeId=id;const b=books.find(x=>x.id===id);if(!b)return;$('bookEditor').hidden=false;$('editorEmpty').hidden=true;$('editBookTitle').value=b.title;$('editBookDesc').value=b.description||'';renderChapters();document.getElementById('bookEditor').scrollIntoView({behavior:'smooth',block:'start'});}
  function persistEditor(){const b=books.find(x=>x.id===activeId);if(!b)return;b.title=$('editBookTitle').value;b.description=$('editBookDesc').value;document.querySelectorAll('[data-chapter-title]').forEach(el=>{const c=b.chapters.find(x=>x.id===el.dataset.chapterTitle);if(c)c.title=el.value});document.querySelectorAll('[data-chapter-body]').forEach(el=>{const c=b.chapters.find(x=>x.id===el.dataset.chapterBody);if(c)c.body=el.value});document.querySelectorAll('[data-section-title]').forEach(el=>{const [cid,sid]=el.dataset.sectionTitle.split('|');const c=b.chapters.find(x=>x.id===cid),q=c?.sections?.find(x=>x.id===sid);if(q)q.title=el.value});document.querySelectorAll('[data-section-body]').forEach(el=>{const [cid,sid]=el.dataset.sectionBody.split('|');const c=b.chapters.find(x=>x.id===cid),q=c?.sections?.find(x=>x.id===sid);if(q)q.body=el.value});save();renderBooks();}
@@ -809,9 +827,12 @@ renderProgress();
  $('exportBook').addEventListener('click',()=>{persistEditor();const b=books.find(x=>x.id===activeId);if(!b)return;const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>'+esc(b.title)+'</title><body style="font-family:Tahoma,Arial;max-width:850px;margin:40px auto;line-height:2"><h1>'+esc(b.title)+'</h1><p>'+esc(b.description)+'</p>'+(b.chapters||[]).map(c=>'<h2>'+esc(c.title)+'</h2><p>'+esc(c.body).replace(/\n/g,'<br>')+'</p>'+(c.sections||[]).map(q=>'<h3>'+esc(q.title)+'</h3><p>'+esc(q.body).replace(/\n/g,'<br>')+'</p>').join('')).join('')+'</body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(b.title||'book')+'.html';a.click();URL.revokeObjectURL(url)});
  $('addPdfBook').addEventListener('click',async()=>{const f=$('pdfBookFile').files[0];if(!f){alert('اختر ملف PDF أولًا.');return}if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){alert('الملف يجب أن يكون بصيغة PDF.');return}const id=makeId();try{await dbPut({id,name:f.name,type:f.type||'application/pdf',blob:f});let list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[];list.unshift({id,title:$('pdfBookTitle').value.trim()||f.name});localStorage.setItem(STORE+'_pdfmeta',JSON.stringify(list));$('pdfBookFile').value='';$('pdfBookTitle').value='';renderPdfList();alert('تمت إضافة الكتاب إلى مكتبتك على هذا الجهاز.')}catch(err){alert('تعذر حفظ الملف. قد تكون مساحة التخزين غير كافية.')}});
  $('pdfBooksList').addEventListener('click',async e=>{const op=e.target.closest('[data-open-pdf]');if(op){try{const f=await dbGet(op.dataset.openPdf);if(!f)throw new Error();if(pdfUrls.current)URL.revokeObjectURL(pdfUrls.current);pdfUrls.current=URL.createObjectURL(f.blob);$('pdfViewer').src=pdfUrls.current;$('pdfViewerTitle').textContent=f.name;$('pdfViewerWrap').hidden=false;$('pdfViewerWrap').scrollIntoView({behavior:'smooth'})}catch(err){alert('تعذر فتح ملف PDF المحفوظ.')}}const del=e.target.closest('[data-delete-pdf]');if(del&&confirm('حذف ملف PDF من المكتبة؟')){await dbDelete(del.dataset.deletePdf);let list=JSON.parse(localStorage.getItem(STORE+'_pdfmeta'))||[];localStorage.setItem(STORE+'_pdfmeta',JSON.stringify(list.filter(x=>x.id!==del.dataset.deletePdf)));renderPdfList()}});
+ $('addHtmlBook').addEventListener('click',async()=>{const f=$('htmlBookFile').files[0];if(!f){alert('اختر ملف HTML أولًا.');return}if(!/\.html?$/i.test(f.name)&&f.type!=='text/html'){alert('الملف يجب أن يكون بصيغة HTML أو HTM.');return}try{const id=makeId();await dbPut({id,name:f.name,type:'text/html',blob:f});let list=JSON.parse(localStorage.getItem(STORE+'_htmlmeta'))||[];list.unshift({id,title:$('htmlBookTitle').value.trim()||f.name});localStorage.setItem(STORE+'_htmlmeta',JSON.stringify(list));$('htmlBookFile').value='';$('htmlBookTitle').value='';renderHtmlList();alert('تم استيراد ملف HTML وحفظه في مكتبتك على هذا الجهاز.')}catch(err){alert('تعذر حفظ ملف HTML. قد تكون مساحة التخزين غير كافية.')}});
+ $('htmlBooksList').addEventListener('click',async e=>{const op=e.target.closest('[data-open-html]');if(op){try{const f=await dbGet(op.dataset.openHtml);if(!f)throw new Error();if(htmlUrl)URL.revokeObjectURL(htmlUrl);htmlUrl=URL.createObjectURL(f.blob);$('htmlViewer').src=htmlUrl;$('htmlViewerTitle').textContent=f.name;$('htmlViewerWrap').hidden=false;$('htmlViewerWrap').scrollIntoView({behavior:'smooth'})}catch(err){alert('تعذر فتح ملف HTML المحفوظ.')}}const del=e.target.closest('[data-delete-html]');if(del&&confirm('حذف ملف HTML من المكتبة؟')){await dbDelete(del.dataset.deleteHtml);let list=JSON.parse(localStorage.getItem(STORE+'_htmlmeta'))||[];localStorage.setItem(STORE+'_htmlmeta',JSON.stringify(list.filter(x=>x.id!==del.dataset.deleteHtml)));renderHtmlList()}});
+ $('closeHtmlViewer').addEventListener('click',()=>{$('htmlViewer').src='about:blank';$('htmlViewerWrap').hidden=true;if(htmlUrl){URL.revokeObjectURL(htmlUrl);htmlUrl=null}});
  $('closePdfViewer').addEventListener('click',()=>{$('pdfViewer').src='about:blank';$('pdfViewerWrap').hidden=true;if(pdfUrls.current){URL.revokeObjectURL(pdfUrls.current);pdfUrls.current=null}});
  $('openTafsir').addEventListener('click',()=>window.open('https://tafsir.app/','_blank','noopener,noreferrer'));
- renderBooks();renderPdfList();
+ renderBooks();renderPdfList();renderHtmlList();
  // حفظ اختيار الأذكار لكل تاريخ بشكل مستقل.
  const choicesKey='rahilati_adhkar_choices_v1';function loadChoices(){let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.checked=!!all[date]?.includes(Number(el.dataset.adhkarChoice)))}
  document.querySelectorAll('[data-adhkar-choice]').forEach(el=>el.addEventListener('change',()=>{let all={};try{all=JSON.parse(localStorage.getItem(choicesKey))||{}}catch(e){}const date=document.getElementById('date')?.value||new Date().toLocaleDateString('en-CA');all[date]=Array.from(document.querySelectorAll('[data-adhkar-choice]:checked')).map(x=>Number(x.dataset.adhkarChoice));localStorage.setItem(choicesKey,JSON.stringify(all))}));
