@@ -1,4 +1,6 @@
-<!doctype html>
+<!DOCTYPE html>
+<!DOCTYPE html>
+
 <!DOCTYPE html>
 
 <html dir="rtl" lang="ar">
@@ -103,6 +105,11 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 .adhkar-choice-list{display:grid;gap:8px;margin:12px 0;padding:12px;background:#f5faf7;border-radius:13px}.adhkar-choice-list label{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:13px;line-height:1.8;margin:0}.adhkar-choice-list input{width:19px;min-height:19px;flex:0 0 19px;margin-top:3px}.library-list{display:grid;gap:8px;margin-top:10px}.library-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfdfb}.library-item strong{display:block;line-height:1.7}.library-item small{color:var(--muted)}.library-item button{padding:8px 10px;min-height:38px;font-size:12px}.chapter-editor{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#fbfdfb}.chapter-editor input,.chapter-editor textarea{margin:6px 0}.chapter-editor textarea{min-height:180px}.chapter-actions{display:flex;gap:7px;flex-wrap:wrap}.chapter-actions button{padding:8px 10px;min-height:37px;font-size:12px}.pdf-viewer-wrap{margin-top:14px}.library-item .library-item-actions{display:flex;gap:6px;flex-wrap:wrap}
 
 .date-control{display:flex;gap:8px;align-items:center}.date-control input{flex:1;min-width:0}.date-control button{white-space:nowrap;padding:10px 12px;font-size:12px}.selected-date-note{font-size:12px;color:var(--muted);margin-top:5px}@media(max-width:430px){.date-control{flex-wrap:wrap}.date-control button{width:100%}}
+
+.adhkar-subtitle{margin:16px 0 8px;color:var(--green);font-size:15px}.dhikr-grid{display:grid;grid-template-columns:1fr;gap:10px}.dhikr-grid .dhikr{padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfdfb}.dhikr-grid .phrase{font-weight:700;line-height:1.8;margin-bottom:8px}.counter-row{display:flex;align-items:center;gap:8px}.counter-row input{max-width:110px;text-align:center}.adhkar-timers{margin-bottom:14px}
+
+.adhkar-minutes{width:66px!important;min-width:66px;padding:5px 6px!important;margin:0 5px;display:inline-block!important;text-align:center;font-weight:700}
+.adhkar-timer small{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 </style>
 </head>
 <body>
@@ -112,43 +119,49 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <p>برنامج بسيط للعبادات ومجاهدة النفس، خطوةً خطوة.</p>
 </header>
 <nav>
- <button class="active" data-page="worship">العبادات</button>
- <button data-page="struggle">مخالفة الهوى</button>
- <button data-page="charity">الصدقة</button>
- <button data-page="sport">الرياضة</button>
- <button data-page="analytics">الإحصائيات</button>
- <button data-page="library">مكتبتي</button>
+<button class="active" data-page="worship">العبادات</button>
+<button data-page="struggle">مخالفة الهوى</button>
+<button data-page="charity">الصدقة</button>
+<button data-page="sport">الرياضة</button>
+<button data-page="analytics">الإحصائيات</button>
+<button data-page="library">مكتبتي</button>
 </nav>
 <section id="worship">
- <div class="panel" id="visibleDatePanel">
-  <h2>📅 تاريخ تسجيل الإنجازات</h2>
-  <div class="date-control"><input id="date" type="date" aria-label="تاريخ تسجيل الإنجازات"/><button type="button" class="secondary" id="goToday">العودة إلى اليوم</button></div>
-  <small id="selectedDateHint" class="hint">يتم تسجيل الإنجازات على تاريخ اليوم تلقائيًا.</small>
- </div>
- <div class="panel"><h2>🌿 برنامج العبادات اليومي</h2>
-  <p class="hint">ابدأ بالمستوى الأول، وزِد وقتك بالتدريج حسب استطاعتك. كل مستوى مستقل، ولا يلزمك الوصول إلى المستوى الأعلى.</p>
-  <div class="cards"><div class="stat"><div class="small">نقاط العبادات اليوم</div><div class="num" id="programPoints">0</div></div><div class="stat"><div class="small">المستويات المكتملة اليوم</div><div class="num" id="programDone">0 / 16</div></div></div>
- </div>
- <div class="program-grid" id="worshipCards">
-  <div class="program-card" data-program="quran"><h3>📖 القرآن الكريم</h3><p class="hint">وقت للتلاوة والتدبر.</p><div class="level-list"></div><div class="program-clock" id="clock-quran">15:00</div><div class="program-actions"><button type="button" data-start="quran">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="quran">إعادة</button></div><p class="points-line" id="status-quran">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="dhikr"><h3>📿 الذكر</h3><p class="hint">اختر الأذكار التي سترددها أثناء وقت الذكر، ويمكنك اختيار أكثر من ذكر.</p>
-   <div class="adhkar-choice-list" id="adhkarChoiceList">
-    <label><input type="checkbox" data-adhkar-choice="0"> سبحان الله وبحمده، سبحان الله العظيم</label>
-    <label><input type="checkbox" data-adhkar-choice="1"> سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله</label>
-    <label><input type="checkbox" data-adhkar-choice="2"> الصلاة على النبي ﷺ</label>
-    <label><input type="checkbox" data-adhkar-choice="3"> الاستغفار</label>
-    <label><input type="checkbox" data-adhkar-choice="4"> لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</label>
-   </div><div class="level-list"></div><div class="program-clock" id="clock-dhikr">15:00</div><div class="program-actions"><button type="button" data-start="dhikr">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="dhikr">إعادة</button></div><p class="points-line" id="status-dhikr">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="tafsir"><h3>📚 قراءة التفسير</h3><p class="hint">اقرأ بتأنٍ وسجّل فائدة واحدة.</p><div class="level-list"></div><div class="program-clock" id="clock-tafsir">15:00</div><div class="program-actions"><button type="button" data-start="tafsir">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="tafsir">إعادة</button></div><p class="points-line" id="status-tafsir">لم تبدأ بعد</p></div>
-  <div class="program-card" data-program="qiyam"><h3>🌙 قيام الليل</h3><p class="hint">ابدأ بما تيسر، ولو بركعتين.</p><div class="level-list"></div><div class="program-clock" id="clock-qiyam">15:00</div><div class="program-actions"><button type="button" data-start="qiyam">ابدأ المؤقت</button><button class="secondary" type="button" data-reset="qiyam">إعادة</button></div><p class="points-line" id="status-qiyam">لم تبدأ بعد</p></div>
- </div>
- <div class="panel"><h2>📅 إنجاز اليوم</h2><div id="todaySummary" class="daily-summary">لم تسجل إنجازات بعد.</div></div>
+<div class="panel" id="visibleDatePanel">
+<h2>📅 تاريخ تسجيل الإنجازات</h2>
+<div class="date-control"><input aria-label="تاريخ تسجيل الإنجازات" id="date" type="date"/><button class="secondary" id="goToday" type="button">العودة إلى اليوم</button></div>
+<small class="hint" id="selectedDateHint">يتم تسجيل الإنجازات على تاريخ اليوم تلقائيًا.</small>
+</div>
+<div class="panel"><h2>🌿 برنامج العبادات اليومي</h2>
+<p class="hint">ابدأ بالمستوى الأول، وزِد وقتك بالتدريج حسب استطاعتك. كل مستوى مستقل، ولا يلزمك الوصول إلى المستوى الأعلى.</p>
+<div class="cards"><div class="stat"><div class="small">نقاط العبادات اليوم</div><div class="num" id="programPoints">0</div></div><div class="stat"><div class="small">المستويات المكتملة اليوم</div><div class="num" id="programDone">0 / 16</div></div></div>
+</div>
+<div class="program-grid" id="worshipCards">
+
+
+
+
+<div class="program-card" data-program="dhikr"><h3>📿 الذكر</h3><p class="hint">تابع الأذكار بالوقت أو بالعدد. العدادات تحفظ كل ضغطة تلقائيًا.</p>
+<h4 class="adhkar-subtitle">⏱️ مؤقتات الأذكار</h4><div class="adhkar-timers" id="adhkarTimers">
+<div class="adhkar-timer" data-adhkar-row="0"><div><strong>سبحان الله والحمد لله ولا إله إلا الله والله أكبر</strong><small>المدة بالدقائق: <input class="adhkar-minutes" data-adhkar-minutes="0" type="number" min="1" max="240" step="1" value="3" aria-label="مدة الذكر الأول بالدقائق"></small></div><b>03:00</b><button class="secondary" data-adhkar="0">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="0">إعادة</button></div>
+<div class="adhkar-timer" data-adhkar-row="1"><div><strong>سبحان الله وبحمده، سبحان الله العظيم</strong><small>المدة بالدقائق: <input class="adhkar-minutes" data-adhkar-minutes="1" type="number" min="1" max="240" step="1" value="3" aria-label="مدة الذكر الثاني بالدقائق"></small></div><b>03:00</b><button class="secondary" data-adhkar="1">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="1">إعادة</button></div>
+<div class="adhkar-timer" data-adhkar-row="3"><div><strong>الصلاة على النبي ﷺ</strong><small>المدة بالدقائق: <input class="adhkar-minutes" data-adhkar-minutes="3" type="number" min="1" max="240" step="1" value="3" aria-label="مدة الصلاة على النبي بالدقائق"></small></div><b>03:00</b><button class="secondary" data-adhkar="3">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="3">إعادة</button></div>
+<div class="adhkar-timer" data-adhkar-row="2"><div><strong>الاستغفار</strong><small>المدة بالدقائق: <input class="adhkar-minutes" data-adhkar-minutes="2" type="number" min="1" max="240" step="1" value="3" aria-label="مدة الاستغفار بالدقائق"></small></div><b>03:00</b><button class="secondary" data-adhkar="2">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="2">إعادة</button></div>
+<div class="adhkar-timer" data-adhkar-row="4"><div><strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</strong><small>المدة بالدقائق: <input class="adhkar-minutes" data-adhkar-minutes="4" type="number" min="1" max="240" step="1" value="3" aria-label="مدة الذكر الخامس بالدقائق"></small></div><b>03:00</b><button class="secondary" data-adhkar="4">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="4">إعادة</button></div>
+</div><h4 class="adhkar-subtitle">🔢 عدادات الأذكار</h4><div class="dhikr-grid">
+<div class="dhikr"><div class="phrase">سبحان الله وبحمده، سبحان الله العظيم</div><label for="dh1">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="1" data-step="-1" type="button">−</button><input id="dh1" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="1" data-step="1" type="button">+</button></div></div>
+<div class="dhikr"><div class="phrase">سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله</div><label for="dh2">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="2" data-step="-1" type="button">−</button><input id="dh2" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="2" data-step="1" type="button">+</button></div></div>
+<div class="dhikr"><div class="phrase">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</div><label for="dh3">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="3" data-step="-1" type="button">−</button><input id="dh3" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="3" data-step="1" type="button">+</button></div></div>
+<div class="dhikr"><div class="phrase">الاستغفار</div><label for="dh4">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="4" data-step="-1" type="button">−</button><input id="dh4" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="4" data-step="1" type="button">+</button></div></div>
+<div class="dhikr"><div class="phrase">الصلاة على النبي ﷺ</div><label for="dh5">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="5" data-step="-1" type="button">−</button><input id="dh5" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="5" data-step="1" type="button">+</button></div></div>
+</div><div class="level-list"></div><div class="program-clock" id="clock-dhikr">15:00</div><div class="program-actions"><button data-start="dhikr" type="button">ابدأ المؤقت</button><button class="secondary" data-reset="dhikr" type="button">إعادة</button></div><p class="points-line" id="status-dhikr">لم تبدأ بعد</p></div><div class="program-card" data-program="quran"><h3>📖 القرآن الكريم</h3><p class="hint">وقت للتلاوة والتدبر.</p><div class="level-list"></div><div class="program-clock" id="clock-quran">15:00</div><div class="program-actions"><button data-start="quran" type="button">ابدأ المؤقت</button><button class="secondary" data-reset="quran" type="button">إعادة</button></div><p class="points-line" id="status-quran">لم تبدأ بعد</p></div><div class="program-card" data-program="tafsir"><h3>📚 قراءة التفسير</h3><p class="hint">اقرأ بتأنٍ وسجّل فائدة واحدة.</p><div class="level-list"></div><div class="program-clock" id="clock-tafsir">15:00</div><div class="program-actions"><button data-start="tafsir" type="button">ابدأ المؤقت</button><button class="secondary" data-reset="tafsir" type="button">إعادة</button></div><p class="points-line" id="status-tafsir">لم تبدأ بعد</p></div><div class="program-card" data-program="qiyam"><h3>🌙 قيام الليل</h3><p class="hint">ابدأ بما تيسر، ولو بركعتين.</p><div class="level-list"></div><div class="program-clock" id="clock-qiyam">15:00</div><div class="program-actions"><button data-start="qiyam" type="button">ابدأ المؤقت</button><button class="secondary" data-reset="qiyam" type="button">إعادة</button></div><p class="points-line" id="status-qiyam">لم تبدأ بعد</p></div></div>
+<div class="panel"><h2>📅 إنجاز اليوم</h2><div class="daily-summary" id="todaySummary">لم تسجل إنجازات بعد.</div></div>
 </section>
-<section hidden id="charity"><div class="panel"><h2>💝 الصدقة</h2><p class="hint">سجّل صدقتك كما اعتدت، دون تغيير نظامها.</p>
- <div class="field"><label for="charityAmountNew">المبلغ أو نوع الصدقة</label><input id="charityAmountNew" placeholder="مثال: 20 جنيه أو صدقة طعام"/></div>
- <div class="field"><label for="charityNotesNew">تفاصيل الصدقة</label><input id="charityNotesNew" placeholder="مثال: مساعدة محتاج أو إطعام"/></div>
- <button id="saveCharity" type="button">حفظ الصدقة</button><p class="hint" id="charityStatus"></p></div></section>
-<section hidden id="daily">
+<section hidden="" id="charity"><div class="panel"><h2>💝 الصدقة</h2><p class="hint">سجّل صدقتك كما اعتدت، دون تغيير نظامها.</p>
+<div class="field"><label for="charityAmountNew">المبلغ أو نوع الصدقة</label><input id="charityAmountNew" placeholder="مثال: 20 جنيه أو صدقة طعام"/></div>
+<div class="field"><label for="charityNotesNew">تفاصيل الصدقة</label><input id="charityNotesNew" placeholder="مثال: مساعدة محتاج أو إطعام"/></div>
+<button id="saveCharity" type="button">حفظ الصدقة</button><p class="hint" id="charityStatus"></p></div></section>
+<section hidden="" id="daily">
 <div class="panel">
 <div class="section-head"><div><h2>⏱️ ساعة الطاعة</h2><p class="hint">أربعة أرباع • 15 دقيقة لكل ربع</p></div><span class="pill">تنظيم وقتك</span></div>
 <div class="focus-clock" id="focusClock">15:00</div>
@@ -157,9 +170,9 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 </div>
 <div class="hint" id="focusLabel">اختر القسم الذي ستبدأ به</div>
 <div class="quarter-list">
-<label class="quarter"><input id="quarterQuran" type="checkbox"/> <span>تلاوة القرآن</span><small>15 دقيقة</small></label>
-<label class="quarter"><input id="quarterDhikr" type="checkbox"/> <span>الأذكار</span><small>15 دقيقة</small></label>
-<label class="quarter"><input id="quarterTafsir" type="checkbox"/> <span>قراءة تفسير القرآن</span><small>15 دقيقة</small></label>
+<label class="quarter"><input id="quarterQuran" type="checkbox"> <span>تلاوة القرآن</span><small>15 دقيقة</small></input></label>
+<label class="quarter"><input id="quarterDhikr" type="checkbox"> <span>الأذكار</span><small>15 دقيقة</small></input></label>
+<label class="quarter"><input id="quarterTafsir" type="checkbox"> <span>قراءة تفسير القرآن</span><small>15 دقيقة</small></input></label>
 <label class="quarter"><input id="quarterNawafil" type="checkbox"/> <span>صلاة النوافل</span><small>15 دقيقة</small></label>
 </div>
 <div class="bar"><div class="fill" id="quarterProgress" style="width:0%"></div></div>
@@ -167,13 +180,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 </div>
 <div class="panel">
 <p class="hint">المستوى الأول: خمسة أذكار، ثلاث دقائق لكل ذكر. افتح المستوى الذي تريد متابعته.</p>
-<div class="adhkar-timers" id="adhkarTimers">
-<div class="adhkar-timer"><div><strong>سبحان الله والحمد لله ولا إله إلا الله والله أكبر</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="0">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="0">إعادة 3 دقائق</button></div>
-<div class="adhkar-timer"><div><strong>سبحان الله وبحمده، سبحان الله العظيم</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="1">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="1">إعادة 3 دقائق</button></div>
-<div class="adhkar-timer"><div><strong>الصلاة على النبي ﷺ</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="3">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="3">إعادة 3 دقائق</button></div>
-<div class="adhkar-timer"><div><strong>الاستغفار</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="2">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="2">إعادة 3 دقائق</button></div>
-<div class="adhkar-timer"><div><strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="4">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="4">إعادة 3 دقائق</button></div>
-</div>
+
 </div>
 <div class="panel">
 <div class="field"><label for="target">الهدف لكل ذكر (اختياري)</label><input id="target" min="1" type="number" value="14500"/></div>
@@ -182,13 +189,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div class="panel">
 <h2>🤲 الأذكار بالعدد</h2>
 <p class="hint" style="background:#eaf4ef;border-radius:12px;padding:12px;margin:-5px 0 14px">🔢 هذا القسم مثل السبحة: اضغط على علامة (+) مع كل تسبيحة ليزيد العدد تلقائيًا ويُحفظ فورًا. ويمكنك استخدام (−) لتصحيح العدد. أما قسم الأذكار بالأعلى فيعمل بالمؤقت، ويمكنك استخدام الوقت أو العدّ حسب ما تفضّل.</p>
-<div class="dhikr-grid">
-<div class="dhikr"><div class="phrase">سبحان الله وبحمده، سبحان الله العظيم</div><label for="dh1">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="1" data-step="-1" type="button">−</button><input id="dh1" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="1" data-step="1" type="button">+</button></div></div>
-<div class="dhikr"><div class="phrase">سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله</div><label for="dh2">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="2" data-step="-1" type="button">−</button><input id="dh2" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="2" data-step="1" type="button">+</button></div></div>
-<div class="dhikr"><div class="phrase">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</div><label for="dh3">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="3" data-step="-1" type="button">−</button><input id="dh3" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="3" data-step="1" type="button">+</button></div></div>
-<div class="dhikr"><div class="phrase">الاستغفار</div><label for="dh4">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="4" data-step="-1" type="button">−</button><input id="dh4" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="4" data-step="1" type="button">+</button></div></div>
-<div class="dhikr"><div class="phrase">الصلاة على النبي ﷺ</div><label for="dh5">عدد المرات اليوم</label><div class="counter-row"><button aria-label="إنقاص" class="secondary" data-counter="5" data-step="-1" type="button">−</button><input id="dh5" inputmode="numeric" min="0" step="1" type="number" value="0"/><button aria-label="زيادة" data-counter="5" data-step="1" type="button">+</button></div></div>
-</div>
+
 </div>
 <div class="panel">
 <h2>📖 القرآن الكريم</h2>
@@ -198,7 +199,6 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 </div>
 <div class="field"><label for="quranNotes">السورة أو موضع القراءة وملاحظاتك</label><textarea id="quranNotes" placeholder="مثال: قرأت من سورة البقرة، من الآية ..."></textarea></div>
 </div>
-
 <div class="panel">
 <h2>📚 التفسير</h2>
 <div class="field"><label for="tafsirTopic">السورة أو الآيات التي درست تفسيرها</label><input id="tafsirTopic" placeholder="مثال: تفسير أول 10 آيات من سورة الملك"/></div>
@@ -267,12 +267,12 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div id="historyList"></div>
 </div>
 </section>
-<section hidden id="struggle"><div class="panel">
- <h2>⚔️ معركة اليوم مع الهوى</h2><p class="hint">اختر معركة واحدة لهذا اليوم، واجتهد في إتمامها. إن لم تنجح اليوم، فلك فرصة جديدة غدًا.</p>
- <div class="field"><label for="battleChoice">معركة اليوم</label><select id="battleChoice">
- <option value="">اختر معركتك</option><option>ترك الهاتف نصف ساعة دون حاجة</option><option>اجتناب الغيبة وحفظ اللسان</option><option>كظم الغيظ عند الاستفزاز</option><option>إنجاز مهمة أؤجلها</option><option>غض البصر عن الحرام</option><option>ترك الإسراف في الطعام</option><option>مقاومة الكسل عن الطاعة</option><option>فعل طاعة لا تميل إليها نفسي</option></select></div>
- <button id="completeBattle" type="button">أتممت المعركة</button><p class="hint" id="battleStatus"></p></div>
- <div class="panel"><h2>🏅 سجل المعارك</h2><div id="battleHistory" class="daily-summary">لم تُنجز معارك بعد.</div></div></section>
+<section hidden="" id="struggle"><div class="panel">
+<h2>⚔️ معركة اليوم مع الهوى</h2><p class="hint">اختر معركة واحدة لهذا اليوم، واجتهد في إتمامها. إن لم تنجح اليوم، فلك فرصة جديدة غدًا.</p>
+<div class="field"><label for="battleChoice">معركة اليوم</label><select id="battleChoice">
+<option value="">اختر معركتك</option><option>ترك الهاتف نصف ساعة دون حاجة</option><option>اجتناب الغيبة وحفظ اللسان</option><option>كظم الغيظ عند الاستفزاز</option><option>إنجاز مهمة أؤجلها</option><option>غض البصر عن الحرام</option><option>ترك الإسراف في الطعام</option><option>مقاومة الكسل عن الطاعة</option><option>فعل طاعة لا تميل إليها نفسي</option></select></div>
+<button id="completeBattle" type="button">أتممت المعركة</button><p class="hint" id="battleStatus"></p></div>
+<div class="panel"><h2>🏅 سجل المعارك</h2><div class="daily-summary" id="battleHistory">لم تُنجز معارك بعد.</div></div></section>
 <section hidden="" id="review">
 <div class="panel">
 <h2>🪞 محاسبة النفس في نهاية اليوم</h2>
@@ -284,43 +284,42 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <button id="saveReview" style="width:100%">حفظ محاسبة اليوم</button>
 </div>
 </section>
-<section hidden id="library">
- <div class="panel">
-  <h2>📚 مكتبتي</h2>
-  <p class="hint">أنشئ كتبك واكتبها بابًا وفصلًا، أو أضف ملفات PDF لقراءتها. تُحفظ الكتب النصية على هذا الجهاز.</p>
-  <div class="field"><label for="newBookTitle">عنوان الكتاب الجديد</label><input id="newBookTitle" placeholder="مثال: أدواء القلوب وشفاؤها"></div>
-  <div class="field"><label for="newBookDesc">وصف مختصر (اختياري)</label><input id="newBookDesc" placeholder="موضوع الكتاب أو فكرته"></div>
-  <button id="createBook" type="button">＋ إنشاء كتاب</button>
-  <div class="field"><h3>كتبي الخاصة</h3><div id="myBooksList" class="library-list"><p class="hint">لم تنشئ كتبًا بعد.</p></div></div>
- </div>
- <div class="panel">
-  <h2>📄 إضافة كتاب PDF</h2>
-  <div class="field"><label for="pdfBookFile">اختر ملف PDF من جهازك</label><input id="pdfBookFile" type="file" accept="application/pdf"></div>
-  <div class="field"><label for="pdfBookTitle">اسم الكتاب</label><input id="pdfBookTitle" placeholder="اسم الكتاب"></div>
-  <button id="addPdfBook" type="button">إضافة إلى مكتبتي</button>
-  <div id="pdfBooksList" class="library-list"></div>
-  <div id="pdfViewerWrap" hidden class="pdf-viewer-wrap"><div class="section-head"><strong id="pdfViewerTitle">قارئ PDF</strong><button class="secondary" id="closePdfViewer" type="button">إغلاق</button></div><iframe id="pdfViewer" title="قارئ ملفات PDF" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;margin-top:10px"></iframe></div>
- </div>
- <div class="panel">
-  <h2>🖊️ محرر الكتاب</h2>
-  <p class="hint">اختر كتابًا من قائمتك، ثم أضف الأبواب والفصول واكتب محتواها. يتم الحفظ تلقائيًا بعد التعديل.</p>
-  <div id="bookEditor" hidden>
-   <div class="field"><label for="editBookTitle">عنوان الكتاب</label><input id="editBookTitle"></div>
-   <div class="field"><label for="editBookDesc">وصف الكتاب</label><input id="editBookDesc"></div>
-   <div class="actions"><button id="addChapter" type="button">＋ إضافة باب</button><button class="secondary" id="exportBook" type="button">تصدير الكتاب HTML</button><button class="danger" id="deleteBook" type="button">حذف الكتاب</button></div>
-   <div id="bookChapters"></div>
-  </div>
-  <p class="hint" id="editorEmpty">أنشئ كتابًا أو اختر كتابًا من القائمة لبدء الكتابة.</p>
- </div>
- <div class="panel">
-  <h2>📖 التفسير والبحث القرآني</h2>
-  <p class="hint">محاولة عرض موقع الباحث القرآني داخل التطبيق. إذا منع الموقع التضمين، استخدم زر الفتح الخارجي أسفل الإطار.</p>
-  <iframe src="https://tafsir.app/" title="موقع الباحث القرآني" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:72vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
-  <div class="actions"><button type="button" id="openTafsir">فتح موقع الباحث القرآني في صفحة مستقلة</button></div>
-  <p class="hint">إذا ظهرت رسالة رفض الاتصال أو بقي الإطار فارغًا، فهذا يعني أن سياسة الموقع لا تسمح بعرضه داخل تطبيق آخر؛ زر الفتح الخارجي يظل متاحًا.</p>
- </div>
+<section hidden="" id="library">
+<div class="panel">
+<h2>📚 مكتبتي</h2>
+<p class="hint">أنشئ كتبك واكتبها بابًا وفصلًا، أو أضف ملفات PDF لقراءتها. تُحفظ الكتب النصية على هذا الجهاز.</p>
+<div class="field"><label for="newBookTitle">عنوان الكتاب الجديد</label><input id="newBookTitle" placeholder="مثال: أدواء القلوب وشفاؤها"/></div>
+<div class="field"><label for="newBookDesc">وصف مختصر (اختياري)</label><input id="newBookDesc" placeholder="موضوع الكتاب أو فكرته"/></div>
+<button id="createBook" type="button">＋ إنشاء كتاب</button>
+<div class="field"><h3>كتبي الخاصة</h3><div class="library-list" id="myBooksList"><p class="hint">لم تنشئ كتبًا بعد.</p></div></div>
+</div>
+<div class="panel">
+<h2>📄 إضافة كتاب PDF</h2>
+<div class="field"><label for="pdfBookFile">اختر ملف PDF من جهازك</label><input accept="application/pdf" id="pdfBookFile" type="file"/></div>
+<div class="field"><label for="pdfBookTitle">اسم الكتاب</label><input id="pdfBookTitle" placeholder="اسم الكتاب"/></div>
+<button id="addPdfBook" type="button">إضافة إلى مكتبتي</button>
+<div class="library-list" id="pdfBooksList"></div>
+<div class="pdf-viewer-wrap" hidden="" id="pdfViewerWrap"><div class="section-head"><strong id="pdfViewerTitle">قارئ PDF</strong><button class="secondary" id="closePdfViewer" type="button">إغلاق</button></div><iframe id="pdfViewer" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;margin-top:10px" title="قارئ ملفات PDF"></iframe></div>
+</div>
+<div class="panel">
+<h2>🖊️ محرر الكتاب</h2>
+<p class="hint">اختر كتابًا من قائمتك، ثم أضف الأبواب والفصول واكتب محتواها. يتم الحفظ تلقائيًا بعد التعديل.</p>
+<div hidden="" id="bookEditor">
+<div class="field"><label for="editBookTitle">عنوان الكتاب</label><input id="editBookTitle"/></div>
+<div class="field"><label for="editBookDesc">وصف الكتاب</label><input id="editBookDesc"/></div>
+<div class="actions"><button id="addChapter" type="button">＋ إضافة باب</button><button class="secondary" id="exportBook" type="button">تصدير الكتاب HTML</button><button class="danger" id="deleteBook" type="button">حذف الكتاب</button></div>
+<div id="bookChapters"></div>
+</div>
+<p class="hint" id="editorEmpty">أنشئ كتابًا أو اختر كتابًا من القائمة لبدء الكتابة.</p>
+</div>
+<div class="panel">
+<h2>📖 التفسير والبحث القرآني</h2>
+<p class="hint">محاولة عرض موقع الباحث القرآني داخل التطبيق. إذا منع الموقع التضمين، استخدم زر الفتح الخارجي أسفل الإطار.</p>
+<iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://tafsir.app/" style="width:100%;height:72vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff" title="موقع الباحث القرآني"></iframe>
+<div class="actions"><button id="openTafsir" type="button">فتح موقع الباحث القرآني في صفحة مستقلة</button></div>
+<p class="hint">إذا ظهرت رسالة رفض الاتصال أو بقي الإطار فارغًا، فهذا يعني أن سياسة الموقع لا تسمح بعرضه داخل تطبيق آخر؛ زر الفتح الخارجي يظل متاحًا.</p>
+</div>
 </section>
-
 <section hidden="" id="analytics">
 <div class="panel">
 <h2>📊 مقارنة الأيام والالتزام</h2>
@@ -333,7 +332,6 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div class="panel"><h2>🏆 مقارنة مختصرة</h2><div class="cards" id="periodCompare"></div></div>
 <p class="hint">الأهداف الافتراضية للمقارنة: الذكر 1000 مرة، القرآن صفحة، التفسير جلسة مسجلة، الصدقة تسجيل أي مساهمة، والرياضة تحقيق أهداف الضغط والبطن أو تسجيل جري. يمكنك اعتبارها مؤشرات أولية وليست أحكامًا على جودة العبادة.</p>
 </section>
-
 <section hidden="" id="progress">
 <div class="panel">
 <h2>📊 ملخص التقدم في الأذكار</h2>
@@ -344,14 +342,12 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <div class="cards" id="activityStats"></div>
 </div>
 </section>
-
-
 <div class="actions">
 <button class="secondary" id="export">تصدير نسخة احتياطية</button>
 <button class="secondary" id="importBtn">استعادة نسخة احتياطية</button>
-<input accept="application/json,.json" hidden="" id="importFile" type="file"/>
+<input accept="application/json,.json" hidden="" id="importFile" type="file">
 <button class="danger" id="reset">مسح كل البيانات</button>
-</div>
+</input></div>
 <p class="hint">تُحفظ بياناتك محليًا على هذا الجهاز والمتصفح. احتفظ بنسخة احتياطية من وقت لآخر، خصوصًا قبل تغيير الهاتف أو المتصفح.</p>
 </main>
 <script>
@@ -449,7 +445,7 @@ $('analyticsRange').onchange=renderAnalytics;
 function renderProgress(){
  const host=$('stats');host.innerHTML=dhikr.map(([id,name])=>{
   const done=total(id),left=Math.max(0,state.target-done),pct=Math.min(100,done/(state.target||1)*100);
-  return `<div class="stat"><div class="small">${esc(name)}</div><div class="num">${fmt(done)}</div><div class="small">المتبقي: ${fmt(left)} من ${fmt(state.target)}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
+  return `<div class="stat"><div class="small">${esc(name)}</div><div class="num">${fmt(done)}</div><div class="small">الإجمالي من جميع الأيام</div><div class="small">المتبقي: ${fmt(left)} من ${fmt(state.target)}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
  }).join('');
  const days=Object.keys(state.days),sumDays=days.length;
  const activity=[
@@ -542,20 +538,22 @@ dhikr.forEach(([id])=>{
 const TIMER_KEY='rahilati_timers_v1';
 let timerState={focus:{remaining:900,endAt:null},adhkar:Array.from({length:5},()=>({remaining:180,endAt:null}))};
 try{const saved=JSON.parse(localStorage.getItem(TIMER_KEY));if(saved&&saved.focus&&Array.isArray(saved.adhkar))timerState=saved;}catch(e){}
-timerState.adhkar=Array.from({length:5},(_,i)=>{const t=timerState.adhkar[i]||{remaining:180,endAt:null};if(!t.endAt&&(!t.remaining||t.remaining>180))t.remaining=180;return t;});
+timerState.adhkar=Array.from({length:5},(_,i)=>{const t=timerState.adhkar[i]||{};t.duration=Math.max(60,Math.min(14400,Number(t.duration)||180));if(!Number.isFinite(Number(t.remaining)))t.remaining=t.duration;return t;});
+ document.querySelectorAll('[data-adhkar-minutes]').forEach(input=>{const i=Number(input.dataset.adhkarMinutes),t=timerState.adhkar[i];input.value=Math.max(1,Math.min(240,Math.round(t.duration/60)));});
 let focusInterval=null;const adhkarIntervals={};
 function saveTimers(){localStorage.setItem(TIMER_KEY,JSON.stringify(timerState));}
 function remainingOf(t){return t.endAt?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):Math.max(0,t.remaining||0)}
 function clockText(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
 function showFocus(){const t=timerState.focus;const n=remainingOf(t);$('focusClock').textContent=clockText(n);if(t.endAt&&n===0){t.endAt=null;t.remaining=0;saveTimers();$('focusLabel').textContent='انتهت الـ15 دقيقة، أحسنت!';if(navigator.vibrate)navigator.vibrate([250,100,250]);}}
 function tickFocus(){showFocus();if(!timerState.focus.endAt&&focusInterval){clearInterval(focusInterval);focusInterval=null;$('focusStart').textContent='ابدأ';}}
-function showAdhkarTime(i){const t=timerState.adhkar[i];const n=remainingOf(t);const row=document.querySelectorAll('.adhkar-timer')[i];if(row)row.querySelector('b').textContent=clockText(n);if(t.endAt&&n===0){t.endAt=null;t.remaining=0;saveTimers();const b=document.querySelector(`[data-adhkar="${i}"]`);if(b)b.textContent='انتهى الوقت';if(navigator.vibrate)navigator.vibrate([200,100,200]);}}
+function showAdhkarTime(i){const t=timerState.adhkar[i];const n=remainingOf(t);const row=document.querySelector(`[data-adhkar-row="${i}"]`);if(row)row.querySelector('b').textContent=clockText(n);if(t.endAt&&n===0){t.endAt=null;t.remaining=0;saveTimers();const b=document.querySelector(`[data-adhkar="${i}"]`);if(b)b.textContent='انتهى الوقت';if(navigator.vibrate)navigator.vibrate([200,100,200]);}}
 function tickAdhkar(i){showAdhkarTime(i);if(!timerState.adhkar[i].endAt&&adhkarIntervals[i]){clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];}}
 $('focusStart').onclick=()=>{const t=timerState.focus;if(!t.endAt){if(!t.remaining)t.remaining=900;t.endAt=Date.now()+t.remaining*1000;saveTimers();}if(!focusInterval)focusInterval=setInterval(tickFocus,500);$('focusStart').textContent='جاري';$('focusLabel').textContent='جاري احتساب الوقت';showFocus();};
 $('focusPause').onclick=()=>{const t=timerState.focus;if(t.endAt){t.remaining=remainingOf(t);t.endAt=null;saveTimers();}if(focusInterval){clearInterval(focusInterval);focusInterval=null;}$('focusStart').textContent='استكمال';showFocus();$('focusLabel').textContent='تم إيقاف المؤقت مؤقتًا';};
 $('focusReset').onclick=()=>{timerState.focus={remaining:900,endAt:null};saveTimers();if(focusInterval)clearInterval(focusInterval);focusInterval=null;$('focusStart').textContent='ابدأ';showFocus();$('focusLabel').textContent='اختر القسم الذي ستبدأ به';};
-document.querySelectorAll('[data-adhkar]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.adhkar),t=timerState.adhkar[i];if(t.endAt){t.remaining=remainingOf(t);t.endAt=null;btn.textContent='استكمال العدّاد';if(adhkarIntervals[i])clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];}else{if(!t.remaining)t.remaining=180;t.endAt=Date.now()+t.remaining*1000;btn.textContent='إيقاف مؤقت';if(!adhkarIntervals[i])adhkarIntervals[i]=setInterval(()=>tickAdhkar(i),500);}saveTimers();showAdhkarTime(i);}));
-document.querySelectorAll('[data-reset-adhkar]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.resetAdhkar);if(adhkarIntervals[i])clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];timerState.adhkar[i]={remaining:180,endAt:null};saveTimers();showAdhkarTime(i);const b=document.querySelector(`[data-adhkar="${i}"]`);if(b)b.textContent='ابدأ العدّاد';}));
+document.querySelectorAll('[data-adhkar]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.adhkar),t=timerState.adhkar[i];if(t.endAt){t.remaining=remainingOf(t);t.endAt=null;btn.textContent='استكمال العدّاد';if(adhkarIntervals[i])clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];}else{if(!t.remaining)t.remaining=t.duration||180;t.endAt=Date.now()+t.remaining*1000;btn.textContent='إيقاف مؤقت';if(!adhkarIntervals[i])adhkarIntervals[i]=setInterval(()=>tickAdhkar(i),500);}saveTimers();showAdhkarTime(i);}));
+document.querySelectorAll('[data-reset-adhkar]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.resetAdhkar);if(adhkarIntervals[i])clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];const duration=timerState.adhkar[i].duration||180;timerState.adhkar[i]={duration,remaining:duration,endAt:null};saveTimers();showAdhkarTime(i);const b=document.querySelector(`[data-adhkar="${i}"]`);if(b)b.textContent='ابدأ العدّاد';}));
+document.querySelectorAll('[data-adhkar-minutes]').forEach(input=>input.addEventListener('change',()=>{const i=Number(input.dataset.adhkarMinutes);let minutes=Math.floor(Number(input.value)||3);minutes=Math.max(1,Math.min(240,minutes));input.value=minutes;const t=timerState.adhkar[i];if(adhkarIntervals[i])clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];t.duration=minutes*60;t.remaining=t.duration;t.endAt=null;saveTimers();showAdhkarTime(i);const b=document.querySelector(`[data-adhkar="${i}"]`);if(b)b.textContent='ابدأ العدّاد';}));
 function refreshTimers(){showFocus();timerState.adhkar.forEach((_,i)=>showAdhkarTime(i));if(timerState.focus.endAt&&!focusInterval)focusInterval=setInterval(tickFocus,500);timerState.adhkar.forEach((t,i)=>{if(t.endAt&&!adhkarIntervals[i])adhkarIntervals[i]=setInterval(()=>tickAdhkar(i),500);});}
 document.addEventListener('visibilitychange',refreshTimers);window.addEventListener('pageshow',refreshTimers);refreshTimers();
 function updateQuarterProgress(){const done=quarterIds.filter(id=>$(id).checked).length;$('quarterProgress').style.width=(done/4*100)+'%';$('quarterCount').textContent=done+' من 4 أقسام مكتملة';}
@@ -627,7 +625,6 @@ loadSelectedDay();
 
 renderProgress();
 </script>
-
 <script>// قائمة المهام اليومية العامة: مستقلة ومحفوظة محليًا لكل مستخدم على جهازه.
 (function(){
  const KEY='general_daily_tasks_v1';
@@ -738,43 +735,6 @@ renderProgress();
  syncButtons();
 })();
 </script>
-<script>
-// عداد السبحة مستقل عن سكربتات القوائم المنسدلة وبقية التطبيق.
-(function(){
-  const STORAGE_KEY='daily_journey_tracker_v2';
-  const getDate=()=>{
-    const selected=document.getElementById('date')?.value;
-    if(selected) return selected;
-    const n=new Date();
-    return [n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
-  };
-  const readState=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{target:14500,days:{}}}catch(e){return {target:14500,days:{}}}};
-  function saveValue(id,value){
-    const state=readState(); state.days=state.days||{};
-    const date=getDate(); const day=state.days[date]||{};
-    day[id]=Math.max(0,Math.floor(Number(value)||0)); state.days[date]=day;
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-    const input=document.getElementById(id); if(input) input.value=String(day[id]);
-    document.dispatchEvent(new CustomEvent('dhikr-count-updated',{detail:{id,value:day[id],date}}));
-  }
-  function loadDate(){
-    const state=readState(); const day=state.days?.[getDate()]||{};
-    ['dh1','dh2','dh3','dh4','dh5'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=String(Math.max(0,Math.floor(Number(day[id])||0)));});
-  }
-  document.addEventListener('click',function(event){
-    const button=event.target.closest('button[data-counter]'); if(!button)return;
-    event.preventDefault(); event.stopImmediatePropagation();
-    const id='dh'+button.dataset.counter; const input=document.getElementById(id); if(!input)return;
-    const step=Number(button.dataset.step)||0;
-    saveValue(id,Math.max(0,(parseInt(input.value,10)||0)+step));
-  },true);
-  ['dh1','dh2','dh3','dh4','dh5'].forEach(id=>{
-    document.addEventListener('change',e=>{if(e.target?.id===id)saveValue(id,e.target.value);},true);
-  });
-  document.addEventListener('rahilati-date-changed',loadDate);
-  loadDate();
-})();
-</script>
 
 <script>
 (function(){
@@ -822,7 +782,6 @@ renderProgress();
  render();loadCharity();
 })();
 </script>
-
 <script>
 // مكتبة رحلتي: كتب نصية منظمة + ملفات PDF محفوظة في IndexedDB.
 (function(){
@@ -859,6 +818,5 @@ renderProgress();
  document.addEventListener('rahilati-date-changed',loadChoices);loadChoices();
 })();
 </script>
-
 </body>
 </html>
